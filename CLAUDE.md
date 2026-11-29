@@ -457,3 +457,11 @@ every box over its confidence threshold), the score rows show five a row and wra
 Overlay text is drawn with `TextMeasurer` (Skia on iOS, so the two platforms render alike);
 back navigation is navigationevent's common `NavigationBackHandler`; toasts are one `SnackbarHost` behind
 `LocalToast`.
+
+## The two-Chrome rule (browser accounts)
+
+The user runs two Chrome instances with Claude in Chrome: a ThinnikaTech one
+(carl-emil.kjellstrand@thinnikatech.se) and a private one (erbsman@gmail.com). Whenever a page (a Google
+Sheet, Fortnox, the claude.ai billing page or any other site) is signed out, shows the wrong account or says
+"You need access" in one Chrome instance, open the same URL in the other instance before saying anything to
+the user. Never click Request access and never sign in for them. Only when both instances fail, report it.
