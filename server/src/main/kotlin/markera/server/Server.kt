@@ -225,6 +225,9 @@ data class Series(
     val deleted: Boolean = false,
     /** Free text the user filed the series under ("träning", "tävling", anything); null for untagged. */
     val tag: String? = null,
+    /** "android" / "ios" and the versionName of the build that first saved it; null when that build was older. */
+    val appPlatform: String? = null,
+    val appVersion: String? = null,
 )
 
 @Serializable
@@ -237,7 +240,22 @@ data class SeriesRequest(
     val tag: String? = null,
     /** The app's id for this scan: a retried POST with the same one returns the first id instead of a copy. */
     val clientId: String? = null,
+    /** The build that saved it (POST only; a PUT never changes what is stored). Older apps leave them out. */
+    val appPlatform: String? = null,
+    val appVersion: String? = null,
 )
+
+/** Which app build saved a series: "android" / "ios" and its versionName. */
+data class AppBuild(val platform: String?, val version: String?)
+
+/**
+ * [SeriesRequest.appPlatform]/[SeriesRequest.appVersion] as stored: trimmed, and anything but a short plain token
+ * dropped rather than refused, since a series is never worth losing over its version label.
+ */
+internal fun SeriesRequest.appBuild(): AppBuild? {
+    fun clean(v: String?) = v?.trim()?.takeIf { SHORT_TOKEN.matches(it) }
+    return AppBuild(clean(appPlatform), clean(appVersion)).takeIf { it.platform != null || it.version != null }
+}
 
 /** Longer than any label worth filing under, and short enough that the column stays readable. */
 const val MAX_TAG_LENGTH = 32
@@ -480,7 +498,7 @@ fun Application.markeraModule(
                 call.respond(HttpStatusCode.TooManyRequests, ErrorResponse("the server takes no more new series today, try again later"))
                 return@post
             }
-            val id = db.insertSeries(userId, req.timestamp, req.caliber, req.holes, req.geometry, req.normalisedTag(), req.clientId)
+            val id = db.insertSeries(userId, req.timestamp, req.caliber, req.holes, req.geometry, req.normalisedTag(), req.clientId, req.appBuild())
             call.respond(HttpStatusCode.Created, IdResponse(id))
         }
 

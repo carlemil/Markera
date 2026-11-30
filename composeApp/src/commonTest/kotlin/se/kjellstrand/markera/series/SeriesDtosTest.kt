@@ -54,6 +54,14 @@ class SeriesDtosTest {
     }
 
     @Test
+    fun aNewSeriesNamesTheBuildThatSavedIt() {
+        val req = seriesRequest(emptyList(), Caliber.MM9, "2026-09-06T10:00:00Z")
+        assertEquals(se.kjellstrand.markera.ui.suggestion.appPlatform, req.appPlatform)
+        assertEquals(se.kjellstrand.markera.ui.suggestion.appVersion, req.appVersion)
+        assertNotNull(req.appPlatform)
+    }
+
+    @Test
     fun aMovedDetectedHoleKeepsWhatTheDetectorSaid() {
         val detected = HitScore(12f, 34f, 30f, 42.5, 9, false)
         // Dragged onto the ten ring: the confirmed values move, detected* don't.

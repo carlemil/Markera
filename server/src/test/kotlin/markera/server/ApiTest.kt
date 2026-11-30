@@ -2371,6 +2371,28 @@ class ApiTest {
     }
 
     @Test
+    fun theAppBuildIsStoredOnPostAndKeptThroughEdits() = apiTest { client ->
+        val token = client.devAuth("alice").token
+        val id = client.createSeries(token, series().copy(appPlatform = "android", appVersion = "1.18.0"))
+        // An edit from a newer build (or one that sends nothing) leaves the saving build as it was.
+        client.put("/series/$id") {
+            bearerAuth(token); contentType(ContentType.Application.Json)
+            setBody(series().copy(caliber = "22lr", appPlatform = "ios", appVersion = "9.9.9"))
+        }
+        val stored = client.get("/series") { bearerAuth(token) }.body<List<Series>>().single { it.id == id }
+        assertEquals("22lr", stored.caliber)
+        assertEquals("android", stored.appPlatform)
+        assertEquals("1.18.0", stored.appVersion)
+        // An old app sends neither; a junk label is dropped, never a reason to lose the series.
+        val old = client.createSeries(token)
+        val junk = client.createSeries(token, series().copy(appPlatform = "android", appVersion = "<script>"))
+        val all = client.get("/series") { bearerAuth(token) }.body<List<Series>>()
+        assertEquals(null, all.single { it.id == old }.appVersion)
+        assertEquals(null, all.single { it.id == junk }.appVersion)
+        assertEquals("android", all.single { it.id == junk }.appPlatform)
+    }
+
+    @Test
     fun anOverlongClientIdIsRejected() = apiTest { client ->
         val response = client.post("/series") {
             bearerAuth(client.devAuth("alice").token); contentType(ContentType.Application.Json)

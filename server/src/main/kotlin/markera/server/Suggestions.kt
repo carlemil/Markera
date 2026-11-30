@@ -52,7 +52,7 @@ const val MAX_SUGGESTIONS_PER_DAY = 50
 
 /** Deliberately loose (the app checks the same shape); no whitespace also means no header injection via Reply-To. */
 private val EMAIL_SHAPE = Regex("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")
-private val SHORT_TOKEN = Regex("[A-Za-z0-9 ._+-]{1,32}")
+internal val SHORT_TOKEN = Regex("[A-Za-z0-9 ._+-]{1,32}")
 
 /** Trimmed, the title on one line, and a blank e-mail/platform/version as null. */
 internal fun SuggestionRequest.normalised() = SuggestionRequest(

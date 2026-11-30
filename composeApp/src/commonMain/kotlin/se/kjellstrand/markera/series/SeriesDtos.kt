@@ -100,6 +100,12 @@ data class SeriesRequest(
      * Null (and so omitted) on the edit PUT.
      */
     val clientId: String? = null,
+    /**
+     * The build that saved it, "android"/"ios" and its versionName. Sent with the POST only: the server keeps
+     * the first build's and ignores these on a PUT. Null (omitted) on edits.
+     */
+    val appPlatform: String? = null,
+    val appVersion: String? = null,
 )
 
 /** The server rejects a longer tag with a 400, so nothing longer may be entered. */
@@ -389,6 +395,8 @@ fun seriesRequest(
     holes = scores.map { it.toHoleDto() },
     geometry = geometry,
     clientId = Uuid.random().toString(),
+    appPlatform = se.kjellstrand.markera.ui.suggestion.appPlatform,
+    appVersion = se.kjellstrand.markera.ui.suggestion.appVersion,
 )
 
 /** ISO-8601 instant with a `Z` suffix — what the server's `Instant.parse` accepts. */

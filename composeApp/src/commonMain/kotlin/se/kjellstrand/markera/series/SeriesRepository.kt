@@ -505,6 +505,7 @@ class SeriesRepository(
                     next.detectedX == old.detectedX && next.detectedY == old.detectedY
             } }
             q.editLocal(seriesJson.encodeToString(req.copy(clientId = original.clientId,
+                appPlatform = original.appPlatform, appVersion = original.appVersion,
                 holes = (req.holes + stillRemoved).distinct())), -target)
             reload()
             return@locked

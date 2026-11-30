@@ -116,6 +116,8 @@ class Db(dbPath: String) : AutoCloseable {
                      image_height INTEGER,
                      tag TEXT,
                      client_id TEXT,
+                     app_platform TEXT,
+                     app_version TEXT,
                      ${GEOMETRY_COLUMNS.joinToString(", ") { "$it REAL" }})"""
             )
             // Databases created before the image carried the frame size.
@@ -142,6 +144,11 @@ class Db(dbPath: String) : AutoCloseable {
             // Databases created before POST /series was idempotent. NULLs never collide, so old rows and old apps
             // (no clientId) are unaffected.
             if ("client_id" !in seriesColumns) st.executeUpdate("ALTER TABLE series ADD COLUMN client_id TEXT")
+            // Databases created before a series recorded the app build that saved it; old rows stay null (unknown).
+            if ("app_version" !in seriesColumns) {
+                st.executeUpdate("ALTER TABLE series ADD COLUMN app_platform TEXT")
+                st.executeUpdate("ALTER TABLE series ADD COLUMN app_version TEXT")
+            }
             st.executeUpdate("CREATE UNIQUE INDEX IF NOT EXISTS series_user_client ON series(user_id, client_id)")
             st.executeUpdate("CREATE TABLE IF NOT EXISTS holes ($HOLE_COLUMNS)")
             st.executeUpdate("""CREATE TABLE IF NOT EXISTS series_audit (
@@ -338,6 +345,7 @@ class Db(dbPath: String) : AutoCloseable {
         geometry: Geometry? = null,
         tag: String? = null,
         clientId: String? = null,
+        app: AppBuild? = null,
     ): Long {
         // A retry of a POST whose answer got lost: the series is already here (soft-deleted or not).
         if (clientId != null) {
@@ -348,7 +356,7 @@ class Db(dbPath: String) : AutoCloseable {
             }
         }
         return transaction {
-            insertSeriesRow(userId, timestamp, caliber.trim(), holes, geometry, tag?.trim()?.ifEmpty { null }, clientId).also {
+            insertSeriesRow(userId, timestamp, caliber.trim(), holes, geometry, tag?.trim()?.ifEmpty { null }, clientId, app).also {
                 recordAudit(it, AuditActor.app(userId), "created baseline", null, baseline = true)
             }
         }
@@ -362,11 +370,13 @@ class Db(dbPath: String) : AutoCloseable {
         geometry: Geometry?,
         tag: String?,
         clientId: String?,
+        app: AppBuild? = null,
     ): Long {
         val seriesId: Long
         conn.prepareStatement(
-            "INSERT INTO series(user_id, timestamp, caliber, created_at, updated_at, tag, client_id, " +
-                "${GEOMETRY_COLUMNS.joinToString(", ")}) VALUES (?, ?, ?, datetime('now'), $NOW, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO series(user_id, timestamp, caliber, created_at, updated_at, tag, client_id, app_platform, " +
+                "app_version, ${GEOMETRY_COLUMNS.joinToString(", ")}) " +
+                "VALUES (?, ?, ?, datetime('now'), $NOW, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             Statement.RETURN_GENERATED_KEYS
         ).use {
             it.setLong(1, userId)
@@ -374,7 +384,9 @@ class Db(dbPath: String) : AutoCloseable {
             it.setString(3, caliber)
             it.setString(4, tag)
             it.setString(5, clientId)
-            it.setGeometry(6, geometry)
+            it.setString(6, app?.platform)
+            it.setString(7, app?.version)
+            it.setGeometry(8, geometry)
             it.executeUpdate()
             it.generatedKeys.use { rs -> rs.next(); seriesId = rs.getLong(1) }
         }
@@ -1309,7 +1321,7 @@ class Db(dbPath: String) : AutoCloseable {
 
         val SERIES_SELECT =
             "SELECT id, timestamp, caliber, image_width, image_height, ${GEOMETRY_COLUMNS.joinToString(", ")}, " +
-                "updated_at, deleted_at, tag FROM series"
+                "updated_at, deleted_at, tag, app_platform, app_version FROM series"
 
         /**
          * A soft-deleted row is a [tombstone]: only the id and when it went, so the client can drop it. Otherwise
@@ -1332,6 +1344,8 @@ class Db(dbPath: String) : AutoCloseable {
                 updatedAt = updatedAt,
                 deleted = deleted,
                 tag = rs.getString(15),
+                appPlatform = rs.getString(16),
+                appVersion = rs.getString(17),
             )
         }
 

@@ -156,6 +156,7 @@ fun Route.adminRoutes(
                 if (imageFile(images, s.id).isFile) "&#10003;" else "",
                 if (s.deleted) time(s.updatedAt) else "",
                 esc(s.tag.orEmpty()),
+                esc(appLabel(s)),
                 href = "/admin/series/${s.id}",
                 gone = s.deleted,
             )
@@ -168,7 +169,7 @@ fun Route.adminRoutes(
             page(
                 label,
                 """<div><a href="/admin">&larr; users</a></div>""" +
-                    table(listOf("id", "timestamp", "caliber", "holes", "total", "edited", "image", "deleted", "tag"), rows) +
+                    table(listOf("id", "timestamp", "caliber", "holes", "total", "edited", "image", "deleted", "tag", "app"), rows) +
                     """<p><button id="delete-user">Delete user</button> <span id="msg"></span></p>""" +
                     """<script>const MSG = ${jsString(confirm)};$DELETE_USER_JS</script>""",
             )
@@ -255,7 +256,7 @@ fun Route.adminRoutes(
                     (if (embed) "<style>body>h1{display:none}$CURATE_LINE_CSS</style>" else "") +
                     """<div class="${if (embed) "cols embed" else "split"}"><div class="left">""" +
                     (if (embed) "<h1>Series ${series.id}</h1>$heading" else "") +
-                    "<div>${time(series.timestamp)}</div><div>$caliber &middot; $tag &middot; " +
+                    "<div>${time(series.timestamp)} &middot; saved with ${esc(appLabel(series).ifEmpty { "an older app" })}</div><div>$caliber &middot; $tag &middot; " +
                     """total <span id="total">${series.holes.filterNot { it.deleted }.sumOf { it.ring }}</span></div>""" +
                     (if (embed) "" else paging) +
                     // Curate's left panel is narrow: short headers there.
@@ -1998,3 +1999,6 @@ loadHistory().then(() => {
   return get(nextUrl()).then(remaining);
 }).catch(fail);
 """
+
+/** "android 1.18.0": the build that saved [s]; empty for series saved before builds were recorded. */
+internal fun appLabel(s: Series): String = listOfNotNull(s.appPlatform, s.appVersion).joinToString(" ")
