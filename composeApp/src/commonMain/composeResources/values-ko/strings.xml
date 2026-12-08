@@ -23,6 +23,8 @@
     <string name="markera_hint">카메라를 표적에 맞추고 탭하면 탄흔을 셉니다.</string>
     <string name="markera_analyzing">탄흔 분석 중…</string>
     <string name="markera_detect_holes">탄흔 감지</string>
+    <string name="markera_detect_holes_body_on">켜짐: 탄흔을 자동으로 찾아 줍니다.</string>
+    <string name="markera_detection_off_hint">설정에서 탄흔 감지가 꺼져 있어 탄흔을 직접 탭해야 합니다.</string>
     <string name="markera_toggle_debug">감지 데이터 표시</string>
     <string name="markera_back">뒤로</string>
     <string name="markera_scanning">표적 스캔 중…</string>

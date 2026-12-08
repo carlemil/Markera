@@ -23,6 +23,8 @@
     <string name="markera_hint">وجّه الكاميرا نحو الهدف واضغط لعدّ الإصابات.</string>
     <string name="markera_analyzing">جارٍ تحليل الإصابات…</string>
     <string name="markera_detect_holes">اكتشاف الثقوب</string>
+    <string name="markera_detect_holes_body_on">تشغيل: يتم العثور على الثقوب تلقائيًا.</string>
+    <string name="markera_detection_off_hint">اكتشاف الثقوب متوقف في الإعدادات، لذا انقر على كل ثقب بنفسك.</string>
     <string name="markera_toggle_debug">عرض بيانات الاكتشاف</string>
     <string name="markera_back">رجوع</string>
     <string name="markera_scanning">جارٍ مسح الهدف…</string>

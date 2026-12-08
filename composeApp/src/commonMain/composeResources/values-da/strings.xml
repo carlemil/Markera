@@ -23,6 +23,8 @@
     <string name="markera_hint">Ret kameraet mod skiven, og tryk for at tælle skuddene.</string>
     <string name="markera_analyzing">Analyserer skud…</string>
     <string name="markera_detect_holes">Find huller</string>
+    <string name="markera_detect_holes_body_on">Til: hullerne findes for dig.</string>
+    <string name="markera_detection_off_hint">Hulfinding er slået fra i Indstillinger, så du trykker hvert hul ind selv.</string>
     <string name="markera_toggle_debug">Vis genkendelsesdata</string>
     <string name="markera_back">Tilbage</string>
     <string name="markera_scanning">SCANNER SKIVEN…</string>

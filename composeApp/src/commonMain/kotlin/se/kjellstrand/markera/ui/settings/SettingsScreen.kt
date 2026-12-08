@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import se.kjellstrand.markera.series.SeriesServices
 import se.kjellstrand.markera.ui.AccountActions
 import se.kjellstrand.markera.ui.Segmented
@@ -127,6 +128,8 @@ fun layoutDirectionFor(language: String?): LayoutDirection? = when {
 
 /** The Settings row that opens the language list. */
 const val LANGUAGE_ROW_TAG = "settings_language_row"
+const val INSIGHTS_ROW_TAG = "settings_insights_row"
+const val DETECT_HOLES_ROW_TAG = "settings_detect_holes_row"
 
 /**
  * Device preferences, kept in the same store as the caliber and surviving sign-out.
@@ -151,6 +154,10 @@ class AppSettings(private val store: BackendTokenStore, private val scope: Corou
     private val _insightsEnabled = MutableStateFlow(true)
     val insightsEnabled: StateFlow<Boolean> = _insightsEnabled.asStateFlow()
 
+    /** Off: a scan finds only the rings and the user taps each hole. Set only here, in Settings. */
+    private val _detectHoles = MutableStateFlow(true)
+    val detectHoles: StateFlow<Boolean> = _detectHoles.asStateFlow()
+
     /** The sight helper's setups by caliber label; see [SightSetup]. */
     private val _sightSetups = MutableStateFlow<Map<String, SightSetup>>(emptyMap())
     val sightSetups: StateFlow<Map<String, SightSetup>> = _sightSetups.asStateFlow()
@@ -169,6 +176,7 @@ class AppSettings(private val store: BackendTokenStore, private val scope: Corou
             _shootingHand.value =
                 ShootingHand.entries.firstOrNull { it.name == store.readShootingHand() } ?: ShootingHand.RIGHT
             _insightsEnabled.value = store.readInsightsEnabled() ?: true
+            _detectHoles.value = store.readDetectHoles() ?: true
             _sightSetups.value = decodeSightSetups(store.readSightSetups())
             _dismissedInsights.value = decodeDismissedInsights(store.readDismissedInsights())
             _loaded.value = true
@@ -188,6 +196,11 @@ class AppSettings(private val store: BackendTokenStore, private val scope: Corou
     fun setInsightsEnabled(enabled: Boolean) {
         _insightsEnabled.value = enabled
         scope.launch { store.writeInsightsEnabled(enabled) }
+    }
+
+    fun setDetectHoles(enabled: Boolean) {
+        _detectHoles.value = enabled
+        scope.launch { store.writeDetectHoles(enabled) }
     }
 
     /** The click value for [caliber] (label): a null [mmPerClick] clears it, the adjustment date stays. */
@@ -253,6 +266,7 @@ fun SettingsScreen(settings: AppSettings, seriesServices: SeriesServices, onBack
     val language by settings.language.collectAsState()
     val shootingHand by settings.shootingHand.collectAsState()
     val insightsEnabled by settings.insightsEnabled.collectAsState()
+    val detectHoles by settings.detectHoles.collectAsState()
     val auth by seriesServices.session.auth.collectAsState()
     val uriHandler = LocalUriHandler.current
     val system = stringResource(Res.string.settings_system_short)
@@ -318,8 +332,27 @@ fun SettingsScreen(settings: AppSettings, seriesServices: SeriesServices, onBack
                     ),
                     selected = if (insightsEnabled) 0 else 1,
                     onSelect = { settings.setInsightsEnabled(it == 0) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(INSIGHTS_ROW_TAG),
                     fill = true,
+                )
+                Spacer(Modifier.height(8.dp))
+                // The scan screen has no switch for this: a stray tap there turned detection off
+                // unnoticed. The line under it says what the current choice does.
+                SectionHeader(stringResource(Res.string.markera_detect_holes))
+                Segmented(
+                    options = listOf(
+                        stringResource(Res.string.settings_insights_on),
+                        stringResource(Res.string.settings_insights_off),
+                    ),
+                    selected = if (detectHoles) 0 else 1,
+                    onSelect = { settings.setDetectHoles(it == 0) },
+                    modifier = Modifier.fillMaxWidth().testTag(DETECT_HOLES_ROW_TAG),
+                    fill = true,
+                )
+                Text(
+                    stringResource(if (detectHoles) Res.string.markera_detect_holes_body_on else Res.string.markera_detect_holes_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
                 SectionHeader(stringResource(Res.string.settings_account))

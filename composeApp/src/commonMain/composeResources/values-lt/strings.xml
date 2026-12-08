@@ -23,6 +23,8 @@
     <string name="markera_hint">Nukreipkite kamerą į taikinį ir palieskite, kad suskaičiuotumėte pataikymus.</string>
     <string name="markera_analyzing">Analizuojami pataikymai…</string>
     <string name="markera_detect_holes">Atpažinti skyles</string>
+    <string name="markera_detect_holes_body_on">Įjungta: skylės randamos už jus.</string>
+    <string name="markera_detection_off_hint">Skylių atpažinimas nustatymuose išjungtas, todėl kiekvieną skylę pažymite patys.</string>
     <string name="markera_toggle_debug">Rodyti atpažinimo duomenis</string>
     <string name="markera_back">Atgal</string>
     <string name="markera_scanning">NUSKAITOMAS TAIKINYS…</string>

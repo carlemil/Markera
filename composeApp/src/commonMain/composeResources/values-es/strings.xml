@@ -23,6 +23,8 @@
     <string name="markera_hint">Apunta la cámara al blanco y toca para contar los impactos.</string>
     <string name="markera_analyzing">Analizando impactos…</string>
     <string name="markera_detect_holes">Detectar impactos</string>
+    <string name="markera_detect_holes_body_on">Activado: los impactos se encuentran por ti.</string>
+    <string name="markera_detection_off_hint">La detección de impactos está desactivada en Ajustes, así que marcas cada impacto tú mismo.</string>
     <string name="markera_toggle_debug">Mostrar datos de detección</string>
     <string name="markera_back">Atrás</string>
     <string name="markera_scanning">ESCANEANDO EL BLANCO…</string>

@@ -23,6 +23,8 @@
     <string name="markera_hint">将相机对准靶纸，点按即可计算弹孔。</string>
     <string name="markera_analyzing">正在分析弹孔…</string>
     <string name="markera_detect_holes">识别弹孔</string>
+    <string name="markera_detect_holes_body_on">开启：自动为你找出弹孔。</string>
+    <string name="markera_detection_off_hint">设置中已关闭弹孔识别，请自己逐个点按弹孔。</string>
     <string name="markera_toggle_debug">显示识别数据</string>
     <string name="markera_back">返回</string>
     <string name="markera_scanning">正在扫描靶纸…</string>

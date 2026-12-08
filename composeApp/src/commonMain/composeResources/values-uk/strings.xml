@@ -23,6 +23,8 @@
     <string name="markera_hint">Наведіть камеру на мішень і торкніться, щоб порахувати влучання.</string>
     <string name="markera_analyzing">Аналіз влучань…</string>
     <string name="markera_detect_holes">Розпізнавати пробоїни</string>
+    <string name="markera_detect_holes_body_on">Увімк.: пробоїни знаходяться за вас.</string>
+    <string name="markera_detection_off_hint">Розпізнавання пробоїн вимкнене в налаштуваннях, тому кожну пробоїну позначаєте самі.</string>
     <string name="markera_toggle_debug">Показати дані розпізнавання</string>
     <string name="markera_back">Назад</string>
     <string name="markera_scanning">СКАНУВАННЯ МІШЕНІ…</string>

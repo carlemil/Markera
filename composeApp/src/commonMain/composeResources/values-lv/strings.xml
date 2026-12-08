@@ -23,6 +23,8 @@
     <string name="markera_hint">Pavērsiet kameru pret mērķi un pieskarieties, lai saskaitītu trāpījumus.</string>
     <string name="markera_analyzing">Analizē trāpījumus…</string>
     <string name="markera_detect_holes">Atpazīt caurumus</string>
+    <string name="markera_detect_holes_body_on">Ieslēgts: caurumi tiek atrasti jūsu vietā.</string>
+    <string name="markera_detection_off_hint">Caurumu atpazīšana iestatījumos ir izslēgta, tāpēc katru caurumu atzīmējat paši.</string>
     <string name="markera_toggle_debug">Rādīt atpazīšanas datus</string>
     <string name="markera_back">Atpakaļ</string>
     <string name="markera_scanning">SKENĒ MĒRĶI…</string>

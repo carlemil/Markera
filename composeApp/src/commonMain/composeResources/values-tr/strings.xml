@@ -23,6 +23,8 @@
     <string name="markera_hint">Kamerayı hedefe doğrultun ve isabetleri saymak için dokunun.</string>
     <string name="markera_analyzing">İsabetler inceleniyor…</string>
     <string name="markera_detect_holes">Delikleri algıla</string>
+    <string name="markera_detect_holes_body_on">Açık: delikler sizin için bulunur.</string>
+    <string name="markera_detection_off_hint">Delik algılama ayarlarda kapalı, bu yüzden her deliği kendiniz işaretlersiniz.</string>
     <string name="markera_toggle_debug">Algılama verilerini göster</string>
     <string name="markera_back">Geri</string>
     <string name="markera_scanning">HEDEF TARANIYOR…</string>

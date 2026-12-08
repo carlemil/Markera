@@ -23,6 +23,8 @@
     <string name="markera_hint">دوربین را رو به سیبل بگیرید و برای شمردن اصابت‌ها ضربه بزنید.</string>
     <string name="markera_analyzing">در حال تحلیل اصابت‌ها…</string>
     <string name="markera_detect_holes">تشخیص سوراخ‌ها</string>
+    <string name="markera_detect_holes_body_on">روشن: سوراخ‌ها برای شما پیدا می‌شوند.</string>
+    <string name="markera_detection_off_hint">تشخیص سوراخ‌ها در تنظیمات خاموش است، پس هر سوراخ را خودتان علامت بزنید.</string>
     <string name="markera_toggle_debug">نمایش داده‌های تشخیص</string>
     <string name="markera_back">بازگشت</string>
     <string name="markera_scanning">در حال اسکن سیبل…</string>

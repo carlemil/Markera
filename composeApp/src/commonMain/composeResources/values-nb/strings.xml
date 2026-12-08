@@ -23,6 +23,8 @@
     <string name="markera_hint">Rett kameraet mot skiven og trykk for å telle treffene.</string>
     <string name="markera_analyzing">Analyserer treff…</string>
     <string name="markera_detect_holes">Finn hull</string>
+    <string name="markera_detect_holes_body_on">På: hullene finnes for deg.</string>
+    <string name="markera_detection_off_hint">Hullsøk er slått av i Innstillinger, så du trykker inn hvert hull selv.</string>
     <string name="markera_toggle_debug">Vis gjenkjenningsdata</string>
     <string name="markera_back">Tilbake</string>
     <string name="markera_scanning">SKANNER SKIVEN…</string>

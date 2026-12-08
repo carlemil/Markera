@@ -23,6 +23,8 @@
     <string name="markera_hint">कैमरा टारगेट की ओर करें और हिट गिनने के लिए टैप करें।</string>
     <string name="markera_analyzing">हिट का विश्लेषण हो रहा है…</string>
     <string name="markera_detect_holes">छेद पहचानें</string>
+    <string name="markera_detect_holes_body_on">चालू: छेद आपके लिए खोजे जाते हैं।</string>
+    <string name="markera_detection_off_hint">सेटिंग्स में छेद पहचानना बंद है, इसलिए हर छेद पर खुद टैप करें।</string>
     <string name="markera_toggle_debug">पहचान का डेटा दिखाएँ</string>
     <string name="markera_back">वापस</string>
     <string name="markera_scanning">टारगेट स्कैन हो रहा है…</string>

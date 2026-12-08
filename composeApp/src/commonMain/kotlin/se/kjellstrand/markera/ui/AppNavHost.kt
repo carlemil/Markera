@@ -7,7 +7,10 @@ import kotlinx.coroutines.flow.map
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -48,6 +51,7 @@ import se.kjellstrand.markera.res.Res
 import se.kjellstrand.markera.res.*
 import se.kjellstrand.markera.AppServices
 import se.kjellstrand.markera.series.SaveStatus
+import se.kjellstrand.markera.series.exportSeriesZip
 import se.kjellstrand.markera.series.SeriesDto
 import se.kjellstrand.markera.series.SeriesRecorder
 import se.kjellstrand.markera.series.SeriesServices
@@ -299,7 +303,24 @@ fun AppNavHost(
     val backendAuth by seriesServices.session.auth.collectAsState()
 
     val menuHost = remember { MenuHost() }
+    // Export from any screen's menu: every visible series, or what History's filter shows.
+    val exporter = remember(seriesServices) {
+        SeriesExporter(
+            run = { series ->
+                try {
+                    app.shareFile(exportSeriesZip(seriesServices.repository, seriesServices.cacheDir, series).toString())
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Throwable) {
+                    toast(getString(Res.string.history_export_failed))
+                }
+            },
+            scope = scope,
+        )
+    }
     CompositionLocalProvider(
+        LocalSeriesExporter provides exporter,
+        LocalExportSelection provides { seriesServices.repository.visibleSeries.value },
         LocalSeriesRecorder provides recorder,
         LocalToast provides toast,
         LocalSnackbar provides snackbarHostState,
@@ -344,7 +365,6 @@ fun AppNavHost(
         Screen.History -> SeriesHistoryScreen(
             services = seriesServices,
             onBack = pop,
-            shareFile = app.shareFile,
             onOpen = { series, ids -> push(Screen.SeriesDetail(series, ids)) },
             onMarkera = { push(Screen.FreeMarking) },
         )
@@ -392,6 +412,15 @@ fun AppNavHost(
             .align(Alignment.BottomCenter)
             .windowInsetsPadding(WindowInsets.safeDrawing),
     )
+    // Export runs from any screen's menu: a bar along the top while the zip is built.
+    if (exporter.busy) {
+        LinearProgressIndicator(
+            Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
+        )
+    }
     MenuOverlay(menuHost)
     }
     }

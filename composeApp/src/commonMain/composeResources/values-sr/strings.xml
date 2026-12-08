@@ -23,6 +23,8 @@
     <string name="markera_hint">Усмерите камеру ка мети и додирните да пребројите погодке.</string>
     <string name="markera_analyzing">Анализа погодака…</string>
     <string name="markera_detect_holes">Препознај рупе</string>
+    <string name="markera_detect_holes_body_on">Укључено: рупе се проналазе уместо вас.</string>
+    <string name="markera_detection_off_hint">Препознавање рупа је искључено у подешавањима, па сваку рупу означавате сами.</string>
     <string name="markera_toggle_debug">Прикажи податке препознавања</string>
     <string name="markera_back">Назад</string>
     <string name="markera_scanning">СКЕНИРАЊЕ МЕТЕ…</string>

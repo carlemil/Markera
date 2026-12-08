@@ -1,9 +1,8 @@
 package se.kjellstrand.markera.ui.markera
 
+import se.kjellstrand.markera.ui.settings.LocalAppSettings
 import se.kjellstrand.markera.vision.byHand
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,7 +41,6 @@ import se.kjellstrand.markera.vision.CentreMethod
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -52,6 +50,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -97,6 +96,9 @@ import se.kjellstrand.markera.ui.SecondaryActionButton
 /** The square photo/preview, for UI tests that tap the frozen frame. */
 const val SCAN_VIEWPORT_TAG = "scan-viewport"
 
+/** The results' note that the scan ran without hole detection (UI tests find it by this). */
+const val DETECTION_OFF_HINT_TAG = "detection-off-hint"
+
 @Composable
 fun MarkeraScreen(
     frameSource: FrameSource = rememberFrameSource(),
@@ -132,13 +134,17 @@ fun MarkeraScreen(
         edited = true
         scanController.setScore(viewModel, snapshotVm.snapshot, index, pick)
     }
-    // Off = photo + geometry only, no ONNX pass: the user taps the holes in
-    // themselves. Session-only, like the debug toggle.
-    var detectHoles by remember { mutableStateOf(true) }
+    // Off = photo + geometry only, no ONNX pass: the user taps the holes in themselves.
+    // Set in Settings only (a switch here was turned off by stray taps, unnoticed).
+    val detectHoles = LocalAppSettings.current?.detectHoles?.collectAsState()?.value ?: true
+    // Whether the frame on screen was scanned without hole detection: its results then say so
+    // (an empty result looks like a bug otherwise). Saveable, as the frozen results outlive a recreation.
+    var scannedWithoutDetection by rememberSaveable { mutableStateOf(false) }
     // The scan found no ring or centre and the user is fitting one by hand; null otherwise.
     var placing by remember { mutableStateOf<GeometryDraft?>(null) }
     val onDetectClick: () -> Unit = {
         placing = null
+        scannedWithoutDetection = !detectHoles
         scanController.startScan(
             frameSource, snapshotVm, viewModel, coroutineScope, errorInference, detectHoles,
         )
@@ -313,7 +319,7 @@ fun MarkeraScreen(
                     onReset = onReset,
                     onSetScore = onSetScore,
                     detectHoles = detectHoles,
-                    onToggleDetectHoles = { detectHoles = it },
+                    scannedWithoutDetection = scannedWithoutDetection,
                     importing = importQueue != null,
                     placing = placing != null,
                     onManualMark = { placing = initialGeometryDraft(uiState) },
@@ -422,7 +428,7 @@ private fun BottomArea(
     onReset: () -> Unit,
     onSetScore: (index: Int, pick: Int) -> Unit,
     detectHoles: Boolean,
-    onToggleDetectHoles: (Boolean) -> Unit,
+    scannedWithoutDetection: Boolean,
     importing: Boolean,
     placing: Boolean,
     canFinishPlacing: Boolean,
@@ -463,16 +469,16 @@ private fun BottomArea(
                     icon = Icons.Default.PhotoCamera,
                     onClick = onScan,
                 )
-                // The switch scrolls when the area runs short (a small phone):
-                // the chips and Detect stay on screen.
-                Column(
-                    modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    DetectHolesToggle(checked = detectHoles, onCheckedChange = onToggleDetectHoles)
-                }
+                // Detection is a Settings choice; when it is off, say so before the scan, not after.
+                if (!detectHoles) DetectionOffNote()
             }
-            else -> ResultsContent(uiState, onResume, onReset, onSetScore, importing, onManualMark, Modifier.fillMaxSize())
+            else -> ResultsContent(
+                uiState, onResume, onReset, onSetScore, importing, onManualMark,
+                // An import always detects, so only a camera scan can come back without. The note
+                // says detection "is off in Settings", so it goes once Settings turns it back on.
+                detectionOff = scannedWithoutDetection && !detectHoles && !importing,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }
@@ -539,43 +545,16 @@ private fun ChipTitle(title: String, chip: @Composable () -> Unit) {
     }
 }
 
-/** Off: the scan stops after the geometry and the holes are placed by hand. */
+/** Hole detection is off (a Settings choice): the scan finds the rings and the user taps each hole. */
 @Composable
-private fun DetectHolesToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    ScanToggle(
-        stringResource(Res.string.markera_detect_holes),
-        stringResource(Res.string.markera_detect_holes_body),
-        checked,
-        onCheckedChange,
+private fun DetectionOffNote() {
+    Text(
+        text = stringResource(Res.string.markera_detection_off_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.primary,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.testTag(DETECTION_OFF_HINT_TAG),
     )
-}
-
-/** A full-width switch row: label, a line on what it does, the switch. */
-@Composable
-private fun ScanToggle(
-    label: String,
-    description: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        // Label and switch are one control: tapping either toggles, and it is read out as one.
-        Row(
-            Modifier.weight(1f).toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(text = label, style = MaterialTheme.typography.titleSmall)
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Switch(checked = checked, onCheckedChange = null)
-        }
-    }
 }
 
 /** How to aim, as a see-through pill over the bottom of the live picture. */
@@ -600,6 +579,7 @@ private fun ResultsContent(
     onSetScore: (index: Int, pick: Int) -> Unit,
     importing: Boolean,
     onManualMark: () -> Unit,
+    detectionOff: Boolean,
     modifier: Modifier = Modifier,
 ) {
     // In an import a rescan would find the same: throwing the scan away is skipping the image.
@@ -661,6 +641,8 @@ private fun ResultsContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
+                // Scanned with detection off: no holes is that, not a failure. Say so.
+                if (detectionOff) DetectionOffNote()
             }
         }
         Row(

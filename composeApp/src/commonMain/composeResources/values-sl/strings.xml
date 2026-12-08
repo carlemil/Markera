@@ -23,6 +23,8 @@
     <string name="markera_hint">Usmerite kamero v tarčo in tapnite, da preštejete zadetke.</string>
     <string name="markera_analyzing">Analiziram zadetke …</string>
     <string name="markera_detect_holes">Zaznaj luknje</string>
+    <string name="markera_detect_holes_body_on">Vklopljeno: luknje se najdejo namesto vas.</string>
+    <string name="markera_detection_off_hint">Zaznavanje lukenj je v nastavitvah izklopljeno, zato vsako luknjo označite sami.</string>
     <string name="markera_toggle_debug">Prikaži podatke zaznavanja</string>
     <string name="markera_back">Nazaj</string>
     <string name="markera_scanning">SKENIRAM TARČO …</string>

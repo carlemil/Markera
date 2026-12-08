@@ -23,6 +23,8 @@
     <string name="markera_hint">יש לכוון את המצלמה אל המטרה ולהקיש כדי לספור את הפגיעות.</string>
     <string name="markera_analyzing">מנתח פגיעות…</string>
     <string name="markera_detect_holes">זיהוי חורים</string>
+    <string name="markera_detect_holes_body_on">מופעל: החורים נמצאים עבורך.</string>
+    <string name="markera_detection_off_hint">זיהוי החורים כבוי בהגדרות, לכן מסמנים כל חור בעצמכם.</string>
     <string name="markera_toggle_debug">הצגת נתוני זיהוי</string>
     <string name="markera_back">חזרה</string>
     <string name="markera_scanning">סורק את המטרה…</string>

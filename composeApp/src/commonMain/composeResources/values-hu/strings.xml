@@ -23,6 +23,8 @@
     <string name="markera_hint">Irányítsd a kamerát a céltáblára, és koppints a találatok megszámolásához.</string>
     <string name="markera_analyzing">Találatok elemzése…</string>
     <string name="markera_detect_holes">Lövésnyomok felismerése</string>
+    <string name="markera_detect_holes_body_on">Be: a lövésnyomokat az app találja meg.</string>
+    <string name="markera_detection_off_hint">A lövésnyomok felismerése ki van kapcsolva a beállításokban, ezért minden lövésnyomot Ön jelöl meg.</string>
     <string name="markera_toggle_debug">Felismerési adatok mutatása</string>
     <string name="markera_back">Vissza</string>
     <string name="markera_scanning">CÉLTÁBLA SZKENNELÉSE…</string>

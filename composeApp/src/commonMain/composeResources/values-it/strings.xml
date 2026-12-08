@@ -23,6 +23,8 @@
     <string name="markera_hint">Inquadra il bersaglio e tocca per contare i colpi.</string>
     <string name="markera_analyzing">Analisi dei colpi…</string>
     <string name="markera_detect_holes">Rileva fori</string>
+    <string name="markera_detect_holes_body_on">Attivo: i fori vengono trovati per te.</string>
+    <string name="markera_detection_off_hint">Il rilevamento dei fori è disattivato nelle impostazioni, quindi tocchi ogni foro tu.</string>
     <string name="markera_toggle_debug">Mostra dati di rilevamento</string>
     <string name="markera_back">Indietro</string>
     <string name="markera_scanning">SCANSIONE BERSAGLIO…</string>

@@ -23,6 +23,8 @@
     <string name="markera_hint">Namiř fotoaparát na terč a klepnutím spočítej zásahy.</string>
     <string name="markera_analyzing">Analyzuji zásahy…</string>
     <string name="markera_detect_holes">Rozpoznat zásahy</string>
+    <string name="markera_detect_holes_body_on">Zapnuto: zásahy se najdou za vás.</string>
+    <string name="markera_detection_off_hint">Rozpoznávání zásahů je v nastavení vypnuté, takže každý zásah označíte sami.</string>
     <string name="markera_toggle_debug">Zobrazit data rozpoznání</string>
     <string name="markera_back">Zpět</string>
     <string name="markera_scanning">SKENUJI TERČ…</string>

@@ -23,6 +23,8 @@
     <string name="markera_hint">Suuntaa kamera tauluun ja laske osumat napauttamalla.</string>
     <string name="markera_analyzing">Analysoidaan osumia…</string>
     <string name="markera_detect_holes">Tunnista reiät</string>
+    <string name="markera_detect_holes_body_on">Päällä: reiät löydetään puolestasi.</string>
+    <string name="markera_detection_off_hint">Reikien tunnistus on pois päältä asetuksissa, joten napautat jokaisen reiän itse.</string>
     <string name="markera_toggle_debug">Näytä tunnistustiedot</string>
     <string name="markera_back">Takaisin</string>
     <string name="markera_scanning">SKANNATAAN TAULUA…</string>

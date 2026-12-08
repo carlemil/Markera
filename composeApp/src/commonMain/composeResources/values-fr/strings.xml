@@ -23,6 +23,8 @@
     <string name="markera_hint">Visez la cible avec l’appareil photo et touchez pour compter les impacts.</string>
     <string name="markera_analyzing">Analyse des impacts…</string>
     <string name="markera_detect_holes">Détecter les trous</string>
+    <string name="markera_detect_holes_body_on">Activé : les trous sont trouvés pour vous.</string>
+    <string name="markera_detection_off_hint">La détection des trous est désactivée dans les réglages : touchez chaque trou vous-même.</string>
     <string name="markera_toggle_debug">Afficher les données de détection</string>
     <string name="markera_back">Retour</string>
     <string name="markera_scanning">ANALYSE DE LA CIBLE…</string>

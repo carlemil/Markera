@@ -23,6 +23,8 @@
     <string name="markera_hint">Aponte a câmera para o alvo e toque para contar os impactos.</string>
     <string name="markera_analyzing">Analisando impactos…</string>
     <string name="markera_detect_holes">Detectar furos</string>
+    <string name="markera_detect_holes_body_on">Ligado: os furos são encontrados por si.</string>
+    <string name="markera_detection_off_hint">A deteção de furos está desligada nas Definições, por isso marque cada furo manualmente.</string>
     <string name="markera_toggle_debug">Mostrar dados da detecção</string>
     <string name="markera_back">Voltar</string>
     <string name="markera_scanning">ESCANEANDO O ALVO…</string>

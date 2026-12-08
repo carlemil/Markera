@@ -39,6 +39,7 @@ private object Keys {
     val guideColor = longPreferencesKey("guide_color")
     val shootingHand = stringPreferencesKey("shooting_hand")
     val insightsEnabled = booleanPreferencesKey("insights_enabled")
+    val detectHoles = booleanPreferencesKey("detect_holes")
     val sightSetups = stringPreferencesKey("sight_setups")
     val dismissedInsights = stringPreferencesKey("dismissed_insights")
 }
@@ -122,6 +123,12 @@ class DataStoreBackendTokenStore(context: Context) : BackendTokenStore {
 
     override suspend fun writeInsightsEnabled(value: Boolean) {
         dataStore.edit { it[Keys.insightsEnabled] = value }
+    }
+
+    override suspend fun readDetectHoles(): Boolean? = dataStore.data.first()[Keys.detectHoles]
+
+    override suspend fun writeDetectHoles(value: Boolean) {
+        dataStore.edit { it[Keys.detectHoles] = value }
     }
 
     override suspend fun readSightSetups(): String? = dataStore.data.first()[Keys.sightSetups]

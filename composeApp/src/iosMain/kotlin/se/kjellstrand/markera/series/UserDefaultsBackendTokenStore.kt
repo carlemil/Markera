@@ -30,6 +30,7 @@ class UserDefaultsBackendTokenStore(
         const val GUIDE_COLOR = "markera.settings.guideColor"
         const val SHOOTING_HAND = "markera.settings.shootingHand"
         const val INSIGHTS = "markera.settings.insightsEnabled"
+        const val DETECT_HOLES = "markera.settings.detectHoles"
         const val SIGHT_SETUPS = "markera.settings.sightSetups"
         const val DISMISSED_INSIGHTS = "markera.settings.dismissedInsights"
     }
@@ -48,6 +49,11 @@ class UserDefaultsBackendTokenStore(
         if (defaults.objectForKey(Keys.INSIGHTS) == null) null else defaults.boolForKey(Keys.INSIGHTS)
 
     override suspend fun writeInsightsEnabled(value: Boolean) = defaults.setBool(value, Keys.INSIGHTS)
+
+    override suspend fun readDetectHoles(): Boolean? =
+        if (defaults.objectForKey(Keys.DETECT_HOLES) == null) null else defaults.boolForKey(Keys.DETECT_HOLES)
+
+    override suspend fun writeDetectHoles(value: Boolean) = defaults.setBool(value, Keys.DETECT_HOLES)
 
     override suspend fun readSightSetups(): String? = defaults.stringForKey(Keys.SIGHT_SETUPS)
 

@@ -23,6 +23,8 @@
     <string name="markera_hint">Suuna kaamera märklehele ja puuduta, et tabamused kokku lugeda.</string>
     <string name="markera_analyzing">Analüüsin tabamusi…</string>
     <string name="markera_detect_holes">Tuvasta augud</string>
+    <string name="markera_detect_holes_body_on">Sees: augud leitakse sinu eest.</string>
+    <string name="markera_detection_off_hint">Aukude tuvastamine on seadetes välja lülitatud, nii et puudutad iga auku ise.</string>
     <string name="markera_toggle_debug">Näita tuvastusandmeid</string>
     <string name="markera_back">Tagasi</string>
     <string name="markera_scanning">MÄRKLEHE SKANNIMINE…</string>

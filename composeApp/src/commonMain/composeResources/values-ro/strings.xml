@@ -23,6 +23,8 @@
     <string name="markera_hint">Îndreaptă camera spre țintă și atinge pentru a număra loviturile.</string>
     <string name="markera_analyzing">Se analizează loviturile…</string>
     <string name="markera_detect_holes">Detectează găurile</string>
+    <string name="markera_detect_holes_body_on">Pornit: găurile sunt găsite pentru tine.</string>
+    <string name="markera_detection_off_hint">Detectarea găurilor este oprită în Setări, așa că marcați fiecare gaură singur.</string>
     <string name="markera_toggle_debug">Arată datele de detectare</string>
     <string name="markera_back">Înapoi</string>
     <string name="markera_scanning">SE SCANEAZĂ ȚINTA…</string>

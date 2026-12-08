@@ -23,6 +23,8 @@
     <string name="markera_hint">Στρέψτε την κάμερα στον στόχο και πατήστε για να μετρήσετε τις βολές.</string>
     <string name="markera_analyzing">Ανάλυση βολών…</string>
     <string name="markera_detect_holes">Ανίχνευση τρυπών</string>
+    <string name="markera_detect_holes_body_on">Ενεργό: οι τρύπες βρίσκονται για εσάς.</string>
+    <string name="markera_detection_off_hint">Η ανίχνευση τρυπών είναι απενεργοποιημένη στις Ρυθμίσεις, οπότε πατάτε κάθε τρύπα μόνοι σας.</string>
     <string name="markera_toggle_debug">Εμφάνιση δεδομένων ανίχνευσης</string>
     <string name="markera_back">Πίσω</string>
     <string name="markera_scanning">ΣΑΡΩΣΗ ΣΤΟΧΟΥ…</string>

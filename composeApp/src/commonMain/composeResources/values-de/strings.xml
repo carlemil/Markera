@@ -23,6 +23,8 @@
     <string name="markera_hint">Richte die Kamera auf die Scheibe und tippe, um die Treffer zu zählen.</string>
     <string name="markera_analyzing">Treffer werden analysiert…</string>
     <string name="markera_detect_holes">Löcher erkennen</string>
+    <string name="markera_detect_holes_body_on">An: Die Löcher werden für dich gefunden.</string>
+    <string name="markera_detection_off_hint">Die Erkennung der Löcher ist in den Einstellungen aus, also tippst du jedes Loch selbst an.</string>
     <string name="markera_toggle_debug">Erkennungsdaten anzeigen</string>
     <string name="markera_back">Zurück</string>
     <string name="markera_scanning">SCHEIBE WIRD GESCANNT…</string>

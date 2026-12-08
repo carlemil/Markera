@@ -58,6 +58,10 @@ interface BackendTokenStore {
     suspend fun readInsightsEnabled(): Boolean? = null
     suspend fun writeInsightsEnabled(value: Boolean) {}
 
+    /** Whether a scan runs the hole model (off: rings only, holes by hand); a device preference. Null = never chosen (on). */
+    suspend fun readDetectHoles(): Boolean? = null
+    suspend fun writeDetectHoles(value: Boolean) {}
+
     /**
      * The sight helper's per-caliber setups ([se.kjellstrand.markera.series.stats.encodeSightSetups]:
      * distance, mm per click, when the sights were adjusted): a device preference, survives [clear],

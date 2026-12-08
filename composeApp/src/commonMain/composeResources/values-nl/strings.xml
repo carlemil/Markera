@@ -23,6 +23,8 @@
     <string name="markera_hint">Richt de camera op de kaart en tik om de treffers te tellen.</string>
     <string name="markera_analyzing">Treffers analyseren…</string>
     <string name="markera_detect_holes">Gaten herkennen</string>
+    <string name="markera_detect_holes_body_on">Aan: de gaten worden voor je gevonden.</string>
+    <string name="markera_detection_off_hint">Gaten herkennen staat uit in Instellingen, dus je tikt elk gat zelf aan.</string>
     <string name="markera_toggle_debug">Herkenningsgegevens tonen</string>
     <string name="markera_back">Terug</string>
     <string name="markera_scanning">KAART SCANNEN…</string>

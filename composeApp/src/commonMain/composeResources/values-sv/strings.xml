@@ -23,6 +23,8 @@
     <string name="markera_hint">Rikta kameran mot tavlan och tryck för att räkna träffarna.</string>
     <string name="markera_analyzing">Analyserar träffar…</string>
     <string name="markera_detect_holes">Detektera hål</string>
+    <string name="markera_detect_holes_body_on">På: hålen hittas åt dig.</string>
+    <string name="markera_detection_off_hint">Detektera hål är av i Inställningar, så du trycker ut varje hål själv.</string>
     <string name="markera_toggle_debug">Visa detektionsdata</string>
     <string name="markera_back">Tillbaka</string>
     <string name="markera_scanning">SKANNAR TAVLAN…</string>

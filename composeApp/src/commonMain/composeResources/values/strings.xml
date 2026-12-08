@@ -23,6 +23,8 @@
     <string name="markera_hint">Point the camera at the target and tap to count the hits.</string>
     <string name="markera_analyzing">Analysing hits…</string>
     <string name="markera_detect_holes">Detect holes</string>
+    <string name="markera_detect_holes_body_on">On: the holes are found for you.</string>
+    <string name="markera_detection_off_hint">Hole detection is off in Settings, so you tap each hole yourself.</string>
     <string name="markera_toggle_debug">Show detection data</string>
     <string name="markera_back">Back</string>
     <string name="markera_scanning">SCANNING TARGET…</string>

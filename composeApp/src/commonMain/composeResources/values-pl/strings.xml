@@ -23,6 +23,8 @@
     <string name="markera_hint">Skieruj aparat na tarczę i stuknij, aby policzyć trafienia.</string>
     <string name="markera_analyzing">Analizowanie trafień…</string>
     <string name="markera_detect_holes">Rozpoznawaj przestrzeliny</string>
+    <string name="markera_detect_holes_body_on">Wł.: przestrzeliny są wyszukiwane za Ciebie.</string>
+    <string name="markera_detection_off_hint">Rozpoznawanie przestrzelin jest wyłączone w ustawieniach, więc każdą przestrzelinę zaznaczasz sam.</string>
     <string name="markera_toggle_debug">Pokaż dane rozpoznawania</string>
     <string name="markera_back">Wstecz</string>
     <string name="markera_scanning">SKANOWANIE TARCZY…</string>

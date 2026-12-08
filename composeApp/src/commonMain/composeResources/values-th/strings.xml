@@ -23,6 +23,8 @@
     <string name="markera_hint">เล็งกล้องไปที่เป้าแล้วแตะเพื่อนับรอยกระสุน</string>
     <string name="markera_analyzing">กำลังวิเคราะห์รอยกระสุน…</string>
     <string name="markera_detect_holes">ตรวจจับรอยกระสุน</string>
+    <string name="markera_detect_holes_body_on">เปิด: ระบบจะหารอยกระสุนให้คุณ</string>
+    <string name="markera_detection_off_hint">การตรวจจับรอยกระสุนปิดอยู่ในการตั้งค่า คุณจึงต้องแตะรอยกระสุนแต่ละรูเอง</string>
     <string name="markera_toggle_debug">แสดงข้อมูลการตรวจจับ</string>
     <string name="markera_back">กลับ</string>
     <string name="markera_scanning">กำลังสแกนเป้า…</string>

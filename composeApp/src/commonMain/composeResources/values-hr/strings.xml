@@ -23,6 +23,8 @@
     <string name="markera_hint">Usmjerite kameru prema meti i dodirnite za brojanje pogodaka.</string>
     <string name="markera_analyzing">Analiziram pogotke…</string>
     <string name="markera_detect_holes">Prepoznaj pogotke</string>
+    <string name="markera_detect_holes_body_on">Uključeno: pogoci se pronalaze umjesto vas.</string>
+    <string name="markera_detection_off_hint">Prepoznavanje pogodaka isključeno je u postavkama, pa svaki pogodak označavate sami.</string>
     <string name="markera_toggle_debug">Prikaži podatke prepoznavanja</string>
     <string name="markera_back">Natrag</string>
     <string name="markera_scanning">SKENIRAM METU…</string>

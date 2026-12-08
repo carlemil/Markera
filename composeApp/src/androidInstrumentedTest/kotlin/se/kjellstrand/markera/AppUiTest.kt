@@ -76,6 +76,8 @@ import se.kjellstrand.markera.ui.markera.GUIDE_SWATCH_TAG
 import se.kjellstrand.markera.ui.markera.SWATCHES
 import se.kjellstrand.markera.ui.settings.DEFAULT_GUIDE_COLOR
 import se.kjellstrand.markera.ui.settings.LANGUAGE_ROW_TAG
+import se.kjellstrand.markera.ui.settings.INSIGHTS_ROW_TAG
+import se.kjellstrand.markera.ui.settings.DETECT_HOLES_ROW_TAG
 import androidx.compose.ui.graphics.toArgb
 import se.kjellstrand.markera.ui.history.decodeHistoryFilter
 import se.kjellstrand.markera.ui.history.decodeOpenDays
@@ -108,6 +110,7 @@ import se.kjellstrand.markera.series.SuggestionRequest
 import se.kjellstrand.markera.series.localStamp
 import se.kjellstrand.markera.series.SeriesRequest
 import se.kjellstrand.markera.series.Caliber
+import se.kjellstrand.markera.ui.markera.DETECTION_OFF_HINT_TAG
 import se.kjellstrand.markera.ui.markera.SCAN_VIEWPORT_TAG
 import se.kjellstrand.markera.ui.markera.ImageSource
 import se.kjellstrand.markera.ui.markera.LoadedImage
@@ -303,7 +306,10 @@ class AppUiTest {
         var historyFilter: String? = null,
         var openDays: String? = null,
         var guideColor: Long? = null,
+        var detectHoles: Boolean? = null,
     ) : BackendTokenStore {
+        override suspend fun readDetectHoles() = detectHoles
+        override suspend fun writeDetectHoles(value: Boolean) { detectHoles = value }
         override suspend fun readGuideColor() = guideColor
         override suspend fun writeGuideColor(argb: Long) { guideColor = argb }
         override suspend fun readCaliber() = caliber
@@ -575,8 +581,15 @@ class AppUiTest {
 
     /** One option of a Settings either/or row, by its exact label. */
     private fun option(label: String) = hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
-    private fun waitForSelected(label: String) = waitFor(option(label) and isSelected(), "\"$label\" picked")
-    private fun pick(label: String) = rule.onNode(option(label)).performScrollTo().performClick()
+    private fun waitForSelected(label: String) = waitForSelected(option(label))
+    private fun waitForSelected(option: SemanticsMatcher) = waitFor(option and isSelected(), "${option.description} picked")
+    private fun pick(label: String) = pick(option(label))
+    private fun pick(option: SemanticsMatcher) = rule.onNode(option).performScrollTo().performClick()
+
+    /** [label] in Settings' Insights row; Detect holes has an On/Off row too. */
+    private fun insights(label: String) = option(label) and hasAnyAncestor(hasTestTag(INSIGHTS_ROW_TAG))
+    /** [label] in Settings' Detect holes row. */
+    private fun detectHoles(label: String) = option(label) and hasAnyAncestor(hasTestTag(DETECT_HOLES_ROW_TAG))
 
     /** Opens the language list and picks [name] (as the list writes it, in its own language). */
     private fun pickLanguage(name: String) {
@@ -591,28 +604,28 @@ class AppUiTest {
         waitForText("series in 7 days")
         openSettings()
         waitForSelected("Right")
-        waitForSelected("On")
+        waitForSelected(insights("On"))
 
         pick("Left")
         waitForSelected("Left")
-        pick("Off")
-        waitForSelected("Off")
+        pick(insights("Off"))
+        waitForSelected(insights("Off"))
         rule.waitUntil(TIMEOUT_MS) { store.shootingHand == "LEFT" && store.insightsEnabled == false }
         assertFalse("Right must no longer be picked", rule.exists(option("Right") and isSelected()))
-        assertFalse("On must no longer be picked", rule.exists(option("On") and isSelected()))
+        assertFalse("On must no longer be picked", rule.exists(insights("On") and isSelected()))
 
         // Leaving Settings and coming back shows the same choice.
         pressBack()
         waitForText("series in 7 days")
         openSettings()
         waitForSelected("Left")
-        waitForSelected("Off")
+        waitForSelected(insights("Off"))
 
         // And both can be switched back.
         pick("Right")
         waitForSelected("Right")
-        pick("On")
-        waitForSelected("On")
+        pick(insights("On"))
+        waitForSelected(insights("On"))
         rule.waitUntil(TIMEOUT_MS) { store.shootingHand == "RIGHT" && store.insightsEnabled == true }
     }
 
@@ -622,7 +635,7 @@ class AppUiTest {
         waitForText("series in 7 days")
         openSettings()
         waitForSelected("Left")
-        waitForSelected("Off")
+        waitForSelected(insights("Off"))
     }
 
     /** The hand toggle puts Left on the left and Right on the right (they were the other way round). */
@@ -643,7 +656,7 @@ class AppUiTest {
         waitForText("Mark")
         openSettings()
         waitForSelected("Right")
-        waitForSelected("On")
+        waitForSelected(insights("On"))
     }
 
     /** The Statistics help explains Insights and says it is a hint, not a coach. */
@@ -1039,6 +1052,38 @@ class AppUiTest {
         waitForText("Tap the photo to add a hit")
     }
 
+    /**
+     * Detect holes is a Settings choice only: while it is off the scan screen says so before and
+     * after a scan (which then finds no holes), and turning it back on in Settings scans normally.
+     */
+    @Test fun detectionOffIsExplainedOnTheScanScreenAndTurnedBackOnInSettings() {
+        onServer = emptyList()
+        val store = MemoryStore(null, detectHoles = false)
+        launch(signedIn = true, store)
+        click(button("Mark"))
+        waitFor(hasTestTag(DETECTION_OFF_HINT_TAG), "the detection-off note on the live screen")
+        assertFalse("no switch on the scan screen", rule.exists(hasText("Detect holes")))
+        // The scan button now only freezes the frame.
+        click(button("Mark"))
+        // The note shows on the live screen too, so wait for the results first.
+        // Reset may be drawn as an icon only, labelled by its content description.
+        waitForButton((hasText("Reset") or hasContentDescription("Reset")) and hasClickAction(), "the results")
+        waitFor(hasTestTag(DETECTION_OFF_HINT_TAG), "the detection-off note on the results")
+        assertFalse("no holes were scored", rule.exists(button("10")))
+
+        openSettings()
+        waitForSelected(detectHoles("Off"))
+        pick(detectHoles("On"))
+        waitForSelected(detectHoles("On"))
+        waitForText("On: the holes are found for you.")
+        rule.waitUntil(TIMEOUT_MS) { store.detectHoles == true }
+        pressBack()
+
+        click((hasText("Reset") or hasContentDescription("Reset")) and hasClickAction(), "Reset")
+        click(button("Detect"))
+        waitForExact("40")
+        assertFalse(rule.exists(hasTestTag(DETECTION_OFF_HINT_TAG)))
+    }
     /** A typed score replaces the detector's; the save carries both, and the series lands in History with its photo. */
     @Test fun typedScoreIsSavedAndTheSeriesShowsInHistory() {
         openScanAndDetect()
@@ -1836,14 +1881,14 @@ class AppUiTest {
     private fun backIsHandled() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.hasEnabledCallbacks() }
     private fun topBarBack() = click(hasContentDescription("Back") and hasClickAction(), "the top bar's back button")
 
-    /** Every screen's menu has its own items first and ends with Suggestion and Settings (bar the screen itself). */
+    /** Every screen's menu has its own items first and ends with Export, Suggestion and Settings (bar the screen itself). */
     @Test fun everyMenuEndsWithSuggestionAndSettings() {
         launch(signedIn = true)
         waitForText(homeMarker)
-        assertMenu("Import images", "Help", "Suggestion", "Settings")
+        assertMenu("Import images", "Help", "Export", "Suggestion", "Settings")
         click(button("Mark"))
         waitOn(onMark, "the scan screen")
-        assertMenu("Help", "Show detection data", "Suggestion", "Settings")
+        assertMenu("Help", "Show detection data", "Export", "Suggestion", "Settings")
         pressBack()
         click(button("History"))
         waitOn(onHistory, "History")
@@ -1851,19 +1896,19 @@ class AppUiTest {
         waitFor(thumbnail, "a photo in History")
         rule.onAllNodesWithText("22lr")[0].performClick()
         waitOn(onSerie, "the Serie page")
-        assertMenu("Help", "Delete", "Suggestion", "Settings")
+        assertMenu("Help", "Delete", "Export", "Suggestion", "Settings")
         pressBack()
         pressBack()
         click(button("Statistics"))
         waitOn(onStatistics, "Statistics")
-        assertMenu("Help", "Suggestion", "Settings")
+        assertMenu("Help", "Export", "Suggestion", "Settings")
         openMenuItem("Settings")
         waitOn(onSettings, "Settings")
         // Settings and the Suggestion box each leave themselves out.
-        assertMenu("Suggestion")
+        assertMenu("Export", "Suggestion")
         openMenuItem("Suggestion")
         waitOn(onSuggestion, "the Suggestion box")
-        assertMenu("Settings")
+        assertMenu("Export", "Settings")
     }
 
     /**

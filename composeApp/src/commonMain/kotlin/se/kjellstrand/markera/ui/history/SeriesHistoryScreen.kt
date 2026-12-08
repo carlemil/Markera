@@ -20,20 +20,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,7 +57,6 @@ import se.kjellstrand.markera.res.Res
 import se.kjellstrand.markera.res.*
 import se.kjellstrand.markera.series.SeriesDto
 import se.kjellstrand.markera.series.SeriesServices
-import se.kjellstrand.markera.series.exportSeriesZip
 import se.kjellstrand.markera.series.stats.DatePreset
 import se.kjellstrand.markera.series.total
 import se.kjellstrand.markera.ui.MenuItem
@@ -72,6 +69,7 @@ import androidx.compose.material.icons.filled.FilterAltOff
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import se.kjellstrand.markera.ui.HelpDialog
+import se.kjellstrand.markera.ui.LocalExportSelection
 import se.kjellstrand.markera.ui.LocalToast
 import se.kjellstrand.markera.ui.AppTopBar
 import se.kjellstrand.markera.ui.DateRangeDialog
@@ -85,7 +83,6 @@ import se.kjellstrand.markera.ui.SectionHeader
 fun SeriesHistoryScreen(
     services: SeriesServices,
     onBack: () -> Unit,
-    shareFile: suspend (path: String) -> Unit,
     /** The tapped series plus the filtered list's ids, newest first, for the Serie page's arrows. */
     onOpen: (SeriesDto, List<Long>) -> Unit = { _, _ -> },
     onMarkera: () -> Unit = {},
@@ -96,7 +93,6 @@ fun SeriesHistoryScreen(
     var error by remember { mutableStateOf<StringResource?>(null) }
     var reload by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf<SeriesDto?>(null) }
-    var exporting by remember { mutableStateOf(false) }
     val (signingIn, signIn) = rememberBackendSignIn(services)
     var showingHelp by remember { mutableStateOf(false) }
     // Saveable, like the list's scroll: back from the Serie page the screen comes back as it
@@ -168,46 +164,15 @@ fun SeriesHistoryScreen(
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical)),
         ) {
-            // The export spinner rides at the end of the bar while the zip is built.
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // The menu's Export (the nav root's) takes just what the filter shows here.
+            CompositionLocalProvider(LocalExportSelection provides { shown }) {
                 AppTopBar(
                     title = stringResource(Res.string.history_title),
                     onBack = onBack,
-                    modifier = Modifier.weight(1f),
                     menuItems = listOf(
                         MenuItem(Icons.AutoMirrored.Outlined.HelpOutline, stringResource(Res.string.help)) { showingHelp = true },
-                        MenuItem(
-                            Icons.Default.Backup,
-                            stringResource(Res.string.history_export),
-                            enabled = !exporting && shown.isNotEmpty(),
-                        ) {
-                            exporting = true
-                            scope.launch {
-                                try {
-                                    shareFile(
-                                        exportSeriesZip(
-                                            services.repository,
-                                            services.cacheDir,
-                                            shown,
-                                        ).toString(),
-                                    )
-                                } catch (e: CancellationException) {
-                                    throw e
-                                } catch (_: Throwable) {
-                                    toast(getString(Res.string.history_export_failed))
-                                } finally {
-                                    exporting = false
-                                }
-                            }
-                        },
                     ),
                 )
-                if (exporting) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.padding(end = 16.dp).size(24.dp),
-                        strokeWidth = 2.dp,
-                    )
-                }
             }
             when {
                 auth == null && series.isEmpty() -> if (signingIn) StateMessage(loading = true) else StateMessage(

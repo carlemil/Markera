@@ -23,6 +23,8 @@
     <string name="markera_hint">Hướng camera vào bia và chạm để đếm phát bắn.</string>
     <string name="markera_analyzing">Đang phân tích phát bắn…</string>
     <string name="markera_detect_holes">Nhận diện lỗ đạn</string>
+    <string name="markera_detect_holes_body_on">Bật: lỗ đạn được tìm giúp bạn.</string>
+    <string name="markera_detection_off_hint">Nhận diện lỗ đạn đang tắt trong Cài đặt, nên bạn tự chạm vào từng lỗ.</string>
     <string name="markera_toggle_debug">Hiện dữ liệu nhận diện</string>
     <string name="markera_back">Quay lại</string>
     <string name="markera_scanning">ĐANG QUÉT BIA…</string>

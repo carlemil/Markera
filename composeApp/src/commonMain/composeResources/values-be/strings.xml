@@ -23,6 +23,8 @@
     <string name="markera_hint">Навядзіце камеру на мішэнь і націсніце, каб падлічыць пападанні.</string>
     <string name="markera_analyzing">Аналіз пападанняў…</string>
     <string name="markera_detect_holes">Шукаць прабоіны</string>
+    <string name="markera_detect_holes_body_on">Укл.: прабоіны знаходзяцца за вас.</string>
+    <string name="markera_detection_off_hint">Пошук прабоін выключаны ў наладах, таму пазначайце кожную прабоіну самі.</string>
     <string name="markera_toggle_debug">Паказаць даныя распазнавання</string>
     <string name="markera_back">Назад</string>
     <string name="markera_scanning">СКАНАВАННЕ МІШЭНІ…</string>

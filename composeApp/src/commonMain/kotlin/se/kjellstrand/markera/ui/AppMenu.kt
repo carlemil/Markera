@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Lightbulb
@@ -52,8 +53,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import se.kjellstrand.markera.res.Res
+import se.kjellstrand.markera.series.SeriesDto
 import se.kjellstrand.markera.res.*
 import kotlin.math.roundToInt
 
@@ -87,6 +91,32 @@ val LocalOpenSettings = staticCompositionLocalOf<(() -> Unit)?> { null }
 /** Every menu offers the suggestion box, just above Settings; null leaves it out (the box itself). */
 val LocalOpenSuggestion = staticCompositionLocalOf<(() -> Unit)?> { null }
 
+/**
+ * Builds the export zip and hands it to the share sheet; one at a time ([busy]). The nav root
+ * owns it, so every menu offers Export, just above Suggestion; null leaves it out.
+ */
+class SeriesExporter(private val run: suspend (List<SeriesDto>) -> Unit, private val scope: CoroutineScope) {
+    var busy by mutableStateOf(false)
+        private set
+
+    fun export(series: List<SeriesDto>) {
+        if (busy || series.isEmpty()) return
+        busy = true
+        scope.launch {
+            try {
+                run(series)
+            } finally {
+                busy = false
+            }
+        }
+    }
+}
+
+val LocalSeriesExporter = staticCompositionLocalOf<SeriesExporter?> { null }
+
+/** What Export takes: every visible series, or what a screen shows (History's filtered list). */
+val LocalExportSelection = staticCompositionLocalOf<() -> List<SeriesDto>> { { emptyList() } }
+
 /** The open menu's rows, for UI tests. */
 const val MENU_OVERLAY_TAG = "app-menu-overlay"
 
@@ -97,7 +127,7 @@ private val MenuTopOffset = 52.dp
 
 /**
  * The one menu button every top bar carries (same speed dial as FieldShootingTimer's):
- * tapping it slides [items] plus Suggestion and Settings down from beneath it, each a round icon
+ * tapping it slides [items] plus Export, Suggestion and Settings down from beneath it, each a round icon
  * button with its label on the screen-middle side, over a scrim that closes it.
  */
 @Composable
@@ -107,6 +137,9 @@ fun AppMenu(items: List<MenuItem>, modifier: Modifier = Modifier) {
     val settingsLabel = stringResource(Res.string.settings)
     val openSuggestion = LocalOpenSuggestion.current
     val suggestionLabel = stringResource(Res.string.suggestion)
+    val exporter = LocalSeriesExporter.current
+    val exportSelection = LocalExportSelection.current
+    val exportLabel = stringResource(Res.string.history_export)
     var bounds by remember { mutableStateOf(Rect.Zero) }
     MenuButton(
         icon = Icons.Default.Menu,
@@ -117,7 +150,14 @@ fun AppMenu(items: List<MenuItem>, modifier: Modifier = Modifier) {
     ) {
         host ?: return@MenuButton
         host.anchor = bounds
+        // Read as the menu opens, so it is what the screen shows now.
+        val toExport = exportSelection()
         host.items = items + listOfNotNull(
+            exporter?.let {
+                MenuItem(Icons.Default.Backup, exportLabel, enabled = !it.busy && toExport.isNotEmpty()) {
+                    it.export(toExport)
+                }
+            },
             openSuggestion?.let { MenuItem(Icons.Outlined.Lightbulb, suggestionLabel, onClick = it) },
             openSettings?.let { MenuItem(Icons.Default.Settings, settingsLabel, onClick = it) },
         )

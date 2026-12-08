@@ -23,6 +23,8 @@
     <string name="markera_hint">Насочете камерата към мишената и докоснете, за да преброите попаденията.</string>
     <string name="markera_analyzing">Анализиране на попаденията…</string>
     <string name="markera_detect_holes">Разпознавай пробойни</string>
+    <string name="markera_detect_holes_body_on">Вкл.: пробойните се намират вместо вас.</string>
+    <string name="markera_detection_off_hint">Разпознаването на пробойни е изключено в настройките, затова докосвате всяка пробойна сами.</string>
     <string name="markera_toggle_debug">Покажи данните от разпознаването</string>
     <string name="markera_back">Назад</string>
     <string name="markera_scanning">СКАНИРАНЕ НА МИШЕНАТА…</string>

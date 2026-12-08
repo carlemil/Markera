@@ -23,6 +23,8 @@
     <string name="markera_hint">Камераны нысанаға бағыттап, тиюлерді санау үшін түртіңіз.</string>
     <string name="markera_analyzing">Тиюлер талдануда…</string>
     <string name="markera_detect_holes">Тесіктерді анықтау</string>
+    <string name="markera_detect_holes_body_on">Қосулы: тесіктер сіз үшін табылады.</string>
+    <string name="markera_detection_off_hint">Баптауларда тесіктерді анықтау өшірулі, сондықтан әр тесікті өзіңіз белгілейсіз.</string>
     <string name="markera_toggle_debug">Анықтау деректерін көрсету</string>
     <string name="markera_back">Артқа</string>
     <string name="markera_scanning">НЫСАНА СКАНЕРЛЕНУДЕ…</string>
