@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Der 6/7-Ring wurde nicht gefunden, daher wurde nichts gewertet. Scanne noch einmal mit dem ganzen Spiegel und seinen Ziffern im Bild.</string>
     <string name="markera_rescan">Neu scannen</string>
     <string name="markera_manual_mark">Manuell markieren</string>
+    <string name="markera_snapped">An die Ringe der Scheibe angepasst</string>
     <string name="markera_place_hint">Ziehe die vier Punkte auf den Rand des Spiegels (6/7), jeden in einer Linie mit den Ziffern, sodass der orange Ring dem Rand folgt; dann das Kreuz in die Mitte. Ziehe an einer anderen Stelle, um alles zu verschieben. Die gefundenen Löcher werden dann gewertet, und du kannst wie gewohnt Löcher hinzufügen, verschieben oder entfernen.</string>
     <string name="markera_place_done">Fertig</string>
     <string name="markera_edit_hint">Tippe ins Foto, um einen Treffer hinzuzufügen · ziehen zum Verschieben · lange drücken zum Entfernen</string>

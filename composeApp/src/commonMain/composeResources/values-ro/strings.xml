@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Nu am găsit cercul 6/7, așa că nu s-a calculat niciun punctaj. Scanează din nou cu tot negrul și cifrele lui în cadru.</string>
     <string name="markera_rescan">Scanează din nou</string>
     <string name="markera_manual_mark">Marchează manual</string>
+    <string name="markera_snapped">Potrivit pe cercurile țintei</string>
     <string name="markera_place_hint">Trage cele patru puncte pe marginea negrului (6/7), fiecare în dreptul cifrelor, astfel încât cercul portocaliu să urmeze marginea; apoi crucea în centru. Trage în altă parte pentru a muta totul. Găurile găsite sunt apoi punctate și poți adăuga, muta sau elimina găuri ca de obicei.</string>
     <string name="markera_place_done">Gata</string>
     <string name="markera_edit_hint">Atinge fotografia pentru a adăuga o lovitură · trage pentru a muta · apasă lung pentru a elimina</string>

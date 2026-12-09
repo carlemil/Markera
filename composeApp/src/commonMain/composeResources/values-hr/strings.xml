@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Krug 6/7 nije pronađen pa ništa nije bodovano. Skenirajte ponovno tako da se vidi cijelo crno polje s brojkama.</string>
     <string name="markera_rescan">Skeniraj ponovno</string>
     <string name="markera_manual_mark">Označi ručno</string>
+    <string name="markera_snapped">Prilagođeno krugovima mete</string>
     <string name="markera_place_hint">Povucite četiri točke na rub crnog polja (6/7), svaku u liniji s brojkama, tako da narančasti krug prati rub; zatim križić u središte. Povucite bilo gdje drugdje da pomaknete sve. Pronađeni pogoci tada se boduju, a pogotke možete dodavati, pomicati ili uklanjati kao i obično.</string>
     <string name="markera_place_done">Gotovo</string>
     <string name="markera_edit_hint">Dodirnite fotografiju za dodavanje pogotka · povucite za pomicanje · dugo pritisnite za uklanjanje</string>

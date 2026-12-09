@@ -10,6 +10,7 @@
     <string name="markera_no_ring">No se encontró el anillo 6/7, así que no se puntuó nada. Vuelve a escanear con todo el negro y sus números a la vista.</string>
     <string name="markera_rescan">Escanear de nuevo</string>
     <string name="markera_manual_mark">Marcar a mano</string>
+    <string name="markera_snapped">Ajustado a los anillos del blanco</string>
     <string name="markera_place_hint">Arrastra los cuatro puntos al borde del negro (6/7), cada uno alineado con los números, para que el anillo naranja siga el borde; después, la cruz al centro. Arrastra en cualquier otro sitio para moverlo todo. Luego se puntúan los impactos encontrados y puedes añadir, mover o quitar impactos como siempre.</string>
     <string name="markera_place_done">Listo</string>
     <string name="markera_edit_hint">Toca la foto para añadir un impacto · arrastra para moverlo · mantén pulsado para quitarlo</string>

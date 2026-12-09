@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Kroga 6/7 ni bilo mogoče najti, zato ni nič točkovano. Skenirajte znova, tako da sta v kadru celotno črnino in njene številke.</string>
     <string name="markera_rescan">Skeniraj znova</string>
     <string name="markera_manual_mark">Označi ročno</string>
+    <string name="markera_snapped">Prilagojeno krogom tarče</string>
     <string name="markera_place_hint">Povlecite štiri pike na rob črnine (6/7), vsako v liniji s številkami, da oranžni krog sledi robu; nato križec v središče. Povlecite kjerkoli drugje, da premaknete vse skupaj. Najdene luknje se nato točkujejo, luknje pa lahko kot običajno dodajate, premikate ali odstranjujete.</string>
     <string name="markera_place_done">Končano</string>
     <string name="markera_edit_hint">Tapnite fotografijo za dodajanje zadetka · povlecite za premik · dolgo pritisnite za odstranitev</string>

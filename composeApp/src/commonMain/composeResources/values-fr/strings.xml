@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Zone 6/7 introuvable, rien n’a donc été compté. Scannez à nouveau avec tout le visuel et ses chiffres dans le cadre.</string>
     <string name="markera_rescan">Scanner à nouveau</string>
     <string name="markera_manual_mark">Marquer à la main</string>
+    <string name="markera_snapped">Ajusté aux cercles de la cible</string>
     <string name="markera_place_hint">Faites glisser les quatre points sur le bord du visuel (6/7), chacun dans l’alignement des chiffres, pour que le cercle orange suive le bord ; puis la croix au centre. Faites glisser ailleurs pour tout déplacer. Les trous trouvés sont ensuite comptés, et vous pouvez ajouter, déplacer ou retirer des trous comme d’habitude.</string>
     <string name="markera_place_done">Terminé</string>
     <string name="markera_edit_hint">Touchez la photo pour ajouter un impact · faites glisser pour déplacer · appui long pour retirer</string>

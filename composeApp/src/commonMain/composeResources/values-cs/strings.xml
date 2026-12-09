@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Kruh 6/7 se nenašel, takže se nic nevyhodnotilo. Naskenuj terč znovu tak, aby byla celá černá plocha i s čísly v záběru.</string>
     <string name="markera_rescan">Skenovat znovu</string>
     <string name="markera_manual_mark">Označit ručně</string>
+    <string name="markera_snapped">Přizpůsobeno kruhům terče</string>
     <string name="markera_place_hint">Přetáhni čtyři body na okraj černé plochy (6/7), každý v jedné řadě s čísly, aby oranžový kruh sledoval okraj; potom křížek do středu. Tažením jinde posuneš všechno. Nalezené zásahy se pak vyhodnotí a můžeš je jako obvykle přidávat, posouvat nebo odebírat.</string>
     <string name="markera_place_done">Hotovo</string>
     <string name="markera_edit_hint">Klepnutím do fotky přidáš zásah · tažením posuneš · podržením odebereš</string>

@@ -10,6 +10,7 @@
     <string name="markera_no_ring">未找到 6/7 环，因此未计分。请让整个黑区及其数字都在画面内后重新扫描。</string>
     <string name="markera_rescan">重新扫描</string>
     <string name="markera_manual_mark">手动计分</string>
+    <string name="markera_snapped">已对齐到靶环</string>
     <string name="markera_place_hint">把四个圆点分别拖到黑区（6/7 环）边缘、与数字对齐的位置，让橙色圆环贴合边缘；再把十字拖到靶心。拖动其他位置可整体移动。随后会为找到的弹孔计分，你可以照常添加、移动或删除弹孔。</string>
     <string name="markera_place_done">完成</string>
     <string name="markera_edit_hint">点按照片添加弹孔 · 拖动以移动 · 长按以删除</string>

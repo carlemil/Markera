@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Nepavyko rasti 6/7 apskritimo, todėl niekas neįvertinta. Nuskaitykite dar kartą taip, kad kadre matytųsi visas juodas laukas su skaičiais.</string>
     <string name="markera_rescan">Nuskaityti dar kartą</string>
     <string name="markera_manual_mark">Žymėti rankiniu būdu</string>
+    <string name="markera_snapped">Pritaikyta prie taikinio žiedų</string>
     <string name="markera_place_hint">Nuvilkite keturis taškus ant juodo lauko krašto (6/7), kiekvieną vienoje linijoje su skaičiais, kad oranžinis apskritimas sektų kraštą; tada kryžiuką į centrą. Vilkite bet kur kitur, kad perkeltumėte viską kartu. Tada rastos skylės įvertinamos, ir galite kaip įprasta pridėti, perkelti ar pašalinti skyles.</string>
     <string name="markera_place_done">Atlikta</string>
     <string name="markera_edit_hint">Palieskite nuotrauką, kad pridėtumėte pataikymą · vilkite, kad perkeltumėte · ilgai paspauskite, kad pašalintumėte</string>

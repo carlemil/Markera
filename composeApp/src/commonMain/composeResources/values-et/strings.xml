@@ -10,6 +10,7 @@
     <string name="markera_no_ring">6/7 ringi ei leitud, seega punkte ei arvutatud. Skanni uuesti nii, et kogu must ala koos numbritega oleks pildil.</string>
     <string name="markera_rescan">Skanni uuesti</string>
     <string name="markera_manual_mark">Märgi käsitsi</string>
+    <string name="markera_snapped">Sobitatud märklehe ringidele</string>
     <string name="markera_place_hint">Lohista neli täppi musta ala servale (6/7), igaüks numbritega ühele joonele, nii et oranž ring järgiks serva; seejärel rist keskele. Lohista mujalt, et kõike koos liigutada. Seejärel leitud augud punktitakse ning saad auke tavapäraselt lisada, liigutada või eemaldada.</string>
     <string name="markera_place_done">Valmis</string>
     <string name="markera_edit_hint">Puuduta fotot, et lisada tabamus · lohista liigutamiseks · vajuta pikalt eemaldamiseks</string>

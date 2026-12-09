@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Cerchio 6/7 non trovato, quindi nessun punteggio. Scansiona di nuovo con tutto il nero e i suoi numeri inquadrati.</string>
     <string name="markera_rescan">Scansiona di nuovo</string>
     <string name="markera_manual_mark">Marca a mano</string>
+    <string name="markera_snapped">Adattato agli anelli del bersaglio</string>
     <string name="markera_place_hint">Trascina i quattro punti sul bordo del nero (6/7), ciascuno in linea con i numeri, così che il cerchio arancione segua il bordo; poi la croce al centro. Trascina in qualsiasi altro punto per spostare tutto. I fori trovati vengono poi conteggiati e puoi aggiungere, spostare o rimuovere fori come al solito.</string>
     <string name="markera_place_done">Fatto</string>
     <string name="markera_edit_hint">Tocca la foto per aggiungere un colpo · trascina per spostare · tieni premuto per rimuovere</string>

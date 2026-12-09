@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Fant ikke 6/7-ringen, så ingenting ble poengsatt. Skann på nytt med hele det svarte feltet og sifrene i bildet.</string>
     <string name="markera_rescan">Skann på nytt</string>
     <string name="markera_manual_mark">Marker manuelt</string>
+    <string name="markera_snapped">Tilpasset skivens ringer</string>
     <string name="markera_place_hint">Dra de fire prikkene ut på kanten av det svarte feltet (6/7), hver på linje med sifrene, slik at den oransje ringen følger kanten; deretter krysset til midten. Dra et annet sted for å flytte alt. Hullene som er funnet, får så poeng, og du kan legge til, flytte eller fjerne hull som vanlig.</string>
     <string name="markera_place_done">Ferdig</string>
     <string name="markera_edit_hint">Trykk på bildet for å legge til et treff · dra for å flytte · hold inne for å fjerne</string>

@@ -129,8 +129,16 @@ fun MarkeraScreen(
     // until it answers: a second Save or a Reset would leave it (and move an import on) twice,
     // and an edit would replace the pending scan being saved.
     var saving by remember { mutableStateOf(false) }
+    // The "Fitted to the target's rings / Undo" offer after a hand placement snapped, shown in the
+    // results (a snackbar would cover Save). Any edit, save or rescan withdraws it: from then on
+    // the snapped geometry is what the user built on.
+    var snapUndo by remember { mutableStateOf<(() -> Boolean)?>(null) }
+    fun dropSnapOffer() {
+        snapUndo = null
+    }
     val onSetScore: (Int, Int) -> Unit = setScore@{ index, pick ->
         if (saving) return@setScore
+        dropSnapOffer()
         edited = true
         scanController.setScore(viewModel, snapshotVm.snapshot, index, pick)
     }
@@ -143,6 +151,7 @@ fun MarkeraScreen(
     // The scan found no ring or centre and the user is fitting one by hand; null otherwise.
     var placing by remember { mutableStateOf<GeometryDraft?>(null) }
     val onDetectClick: () -> Unit = {
+        dropSnapOffer()
         placing = null
         scannedWithoutDetection = !detectHoles
         scanController.startScan(
@@ -160,17 +169,20 @@ fun MarkeraScreen(
                 if (saving) return@add
                 // Read at tap time, so the remembered lambda sees the current caliber.
                 val caliber = recorder?.caliber?.value ?: Caliber.NONE
+                dropSnapOffer()
                 edited = true
                 scanController.addHit(viewModel, snapshotVm.snapshot, x, y, reach, caliber)
             },
             move = move@{ i, x, y ->
                 if (saving) return@move -1 // nothing moved
+                dropSnapOffer()
                 edited = true
                 scanController.moveHit(viewModel, snapshotVm.snapshot, i, x, y)
             },
             remove = remove@{ i ->
                 if (saving) return@remove
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                dropSnapOffer()
                 edited = true
                 pendingDeleteIndex = i
             },
@@ -179,6 +191,7 @@ fun MarkeraScreen(
 
     val onResumeLive: () -> Unit = resume@{
         if (saving) return@resume
+        dropSnapOffer()
         // Saving is what leaves the frozen frame, with the edited scores; the commit runs
         // before clearResults() wipes the pickers.
         val picks = uiState.topScores
@@ -211,6 +224,7 @@ fun MarkeraScreen(
     // In an import that is Skip: the next image.
     val discard: () -> Unit = discard@{
         if (saving) return@discard
+        dropSnapOffer()
         edited = false
         placing = null
         snapshotVm.clear()
@@ -329,11 +343,21 @@ fun MarkeraScreen(
                         val ring = d?.ring
                         if (d != null && ring != null && d.usable) {
                             edited = true
-                            scanController.applyManualGeometry(viewModel, snapshotVm.snapshot, d.centre, ring, coroutineScope)
+                            scanController.applyManualGeometry(viewModel, snapshotVm.snapshot, d.centre, ring, coroutineScope) { undo ->
+                                snapUndo = undo
+                            }
                             placing = null
                         }
                     },
                     onPlaceCancel = { placing = null },
+                    onUndoSnap = snapUndo?.let { undo ->
+                        {
+                            if (!saving) {
+                                undo()
+                                snapUndo = null
+                            }
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
             }
@@ -435,6 +459,7 @@ private fun BottomArea(
     onManualMark: () -> Unit,
     onPlaceDone: () -> Unit,
     onPlaceCancel: () -> Unit,
+    onUndoSnap: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.padding(16.dp), contentAlignment = Alignment.Center) {
@@ -477,6 +502,7 @@ private fun BottomArea(
                 // An import always detects, so only a camera scan can come back without. The note
                 // says detection "is off in Settings", so it goes once Settings turns it back on.
                 detectionOff = scannedWithoutDetection && !detectHoles && !importing,
+                onUndoSnap = onUndoSnap,
                 modifier = Modifier.fillMaxSize(),
             )
         }
@@ -580,6 +606,7 @@ private fun ResultsContent(
     importing: Boolean,
     onManualMark: () -> Unit,
     detectionOff: Boolean,
+    onUndoSnap: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     // In an import a rescan would find the same: throwing the scan away is skipping the image.
@@ -643,6 +670,17 @@ private fun ResultsContent(
                 )
                 // Scanned with detection off: no holes is that, not a failure. Say so.
                 if (detectionOff) DetectionOffNote()
+                // A hand placement was snapped onto the lines: say so, and offer it back as placed.
+                onUndoSnap?.let { undo ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = stringResource(Res.string.markera_snapped),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        TextButton(onClick = undo) { Text(stringResource(Res.string.undo)) }
+                    }
+                }
             }
         }
         Row(

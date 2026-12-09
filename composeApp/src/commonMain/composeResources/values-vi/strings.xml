@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Không tìm thấy vòng 6/7 nên chưa chấm điểm. Hãy quét lại sao cho thấy toàn bộ vùng đen và các chữ số.</string>
     <string name="markera_rescan">Quét lại</string>
     <string name="markera_manual_mark">Chấm điểm thủ công</string>
+    <string name="markera_snapped">Đã khớp với các vòng của bia</string>
     <string name="markera_place_hint">Kéo bốn chấm lên mép vùng đen (6/7), mỗi chấm thẳng hàng với các chữ số, để vòng màu cam bám theo mép; rồi kéo dấu chữ thập vào tâm. Kéo ở chỗ khác để di chuyển tất cả. Sau đó các lỗ đạn tìm được sẽ được chấm điểm, và bạn có thể thêm, di chuyển hoặc xóa lỗ đạn như bình thường.</string>
     <string name="markera_place_done">Xong</string>
     <string name="markera_edit_hint">Chạm vào ảnh để thêm phát bắn · kéo để di chuyển · nhấn giữ để xóa</string>

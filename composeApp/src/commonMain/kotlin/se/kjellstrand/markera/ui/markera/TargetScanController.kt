@@ -216,6 +216,11 @@ class TargetScanController(private val engine: ScanEngine) {
      * against the result, published once, and the frame edits and saves like any
      * scored scan. Ignored without a frozen frame, mid-scan, or while a scan holds
      * the detector.
+     *
+     * After a snap, [onSnapped] gets an undo: it puts the placement back exactly as the user
+     * left it and returns true, but only while the snapped result is on screen untouched
+     * (no hole added, moved, removed or rescored since, no save or rescan); otherwise it
+     * changes nothing and returns false.
      */
     fun applyManualGeometry(
         viewModel: MarkeraViewModel,
@@ -223,6 +228,7 @@ class TargetScanController(private val engine: ScanEngine) {
         centre: CentreEstimate,
         ring: FittedEllipse,
         scope: CoroutineScope,
+        onSnapped: (undo: () -> Boolean) -> Unit = {},
     ) {
         val state = viewModel.uiState.value
         if (snapshot == null || state.phase != ScanPhase.IDLE || ring.semiMinor <= 0f) return
@@ -255,6 +261,21 @@ class TargetScanController(private val engine: ScanEngine) {
                 if (closeRequested.load() && detecting.compareAndSet(false, true)) closeDetectors()
             }
             publishManualGeometry(viewModel, snapshot, settled.first, settled.second)
+            if (settled.first == centre && settled.second == ring) return@launch
+            val shown = viewModel.uiState.value
+            onSnapped {
+                val now = viewModel.uiState.value
+                // Holes edited since were scored against the snapped geometry and carry their own
+                // history (typed scores, the detector's original): only an untouched result goes back.
+                val untouched = now.phase == ScanPhase.IDLE && now.centre == shown.centre &&
+                    now.ring == shown.ring && now.scores === shown.scores &&
+                    now.removedDetections === shown.removedDetections
+                if (untouched) {
+                    ErrorLog.breadcrumb("scan", "manual geometry snap undone")
+                    publishManualGeometry(viewModel, snapshot, centre, ring)
+                }
+                untouched
+            }
         }
     }
 

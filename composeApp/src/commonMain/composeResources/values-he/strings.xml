@@ -10,6 +10,7 @@
     <string name="markera_no_ring">טבעת 6/7 לא נמצאה, ולכן לא חושב ניקוד. יש לסרוק שוב כשכל השחור והספרות שלו נראים בתמונה.</string>
     <string name="markera_rescan">סריקה חוזרת</string>
     <string name="markera_manual_mark">סימון ידני</string>
+    <string name="markera_snapped">הותאם לטבעות המטרה</string>
     <string name="markera_place_hint">יש לגרור את ארבע הנקודות אל קצה השחור (6/7), כל אחת בקו אחד עם הספרות, כך שהטבעת הכתומה תעקוב אחרי הקצה; ואז את הצלב אל המרכז. גרירה בכל מקום אחר מזיזה את הכול. לאחר מכן החורים שנמצאו מקבלים ניקוד, ואפשר להוסיף, להזיז או להסיר חורים כרגיל.</string>
     <string name="markera_place_done">סיום</string>
     <string name="markera_edit_hint">הקשה על התמונה מוסיפה פגיעה · גרירה מזיזה · לחיצה ארוכה מסירה</string>

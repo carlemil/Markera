@@ -10,6 +10,7 @@
     <string name="markera_no_ring">De 6/7-ring is niet gevonden, dus er is niets gescoord. Scan opnieuw met het hele zwart en de cijfers in beeld.</string>
     <string name="markera_rescan">Opnieuw scannen</string>
     <string name="markera_manual_mark">Handmatig markeren</string>
+    <string name="markera_snapped">Afgestemd op de ringen van de schijf</string>
     <string name="markera_place_hint">Sleep de vier punten naar de rand van het zwart (6/7), elk in lijn met de cijfers, zodat de oranje ring de rand volgt; daarna het kruis naar het midden. Sleep ergens anders om alles te verplaatsen. De gevonden gaten worden daarna gescoord, en je kunt zoals gewoonlijk gaten toevoegen, verplaatsen of verwijderen.</string>
     <string name="markera_place_done">Klaar</string>
     <string name="markera_edit_hint">Tik op de foto om een treffer toe te voegen · sleep om te verplaatsen · houd ingedrukt om te verwijderen</string>

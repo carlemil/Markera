@@ -10,6 +10,7 @@
     <string name="markera_no_ring">6/7 링을 찾지 못해 채점하지 않았습니다. 검은 부분 전체와 숫자가 보이도록 다시 스캔하세요.</string>
     <string name="markera_rescan">다시 스캔</string>
     <string name="markera_manual_mark">수동 채점</string>
+    <string name="markera_snapped">표적의 링에 맞췄습니다</string>
     <string name="markera_place_hint">네 개의 점을 각각 숫자와 일직선이 되도록 검은 부분(6/7)의 가장자리로 끌어 주황색 링이 가장자리를 따르게 한 다음, 십자를 중심으로 끄세요. 다른 곳을 끌면 전체가 이동합니다. 그러면 찾은 탄흔이 채점되며, 평소처럼 탄흔을 추가, 이동, 삭제할 수 있습니다.</string>
     <string name="markera_place_done">완료</string>
     <string name="markera_edit_hint">사진을 탭해 탄흔 추가 · 끌어서 이동 · 길게 눌러 삭제</string>

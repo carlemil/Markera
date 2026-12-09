@@ -10,6 +10,7 @@
     <string name="markera_no_ring">A 6/7-es kör nem található, ezért nem történt értékelés. Szkenneld újra úgy, hogy az egész fekete rész és a számai is látszódjanak.</string>
     <string name="markera_rescan">Újraszkennelés</string>
     <string name="markera_manual_mark">Kézi jelölés</string>
+    <string name="markera_snapped">A céltábla köreihez igazítva</string>
     <string name="markera_place_hint">Húzd a négy pontot a fekete rész szélére (6/7), mindegyiket egy vonalba a számokkal, hogy a narancssárga kör kövesse a szélt; aztán a keresztet a középpontra. Máshol húzva mindent együtt mozgatsz. Ezután a talált lövésnyomok értékelődnek, és a szokásos módon hozzáadhatsz, áthelyezhetsz vagy törölhetsz lövésnyomokat.</string>
     <string name="markera_place_done">Kész</string>
     <string name="markera_edit_hint">Koppints a fotóra találat hozzáadásához · húzd az áthelyezéshez · tartsd lenyomva a törléshez</string>

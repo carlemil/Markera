@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Nie znaleziono pierścienia 6/7, więc nic nie zostało policzone. Zeskanuj ponownie z całym czarnym polem i jego cyframi w kadrze.</string>
     <string name="markera_rescan">Skanuj ponownie</string>
     <string name="markera_manual_mark">Oznacz ręcznie</string>
+    <string name="markera_snapped">Dopasowano do pierścieni tarczy</string>
     <string name="markera_place_hint">Przeciągnij cztery punkty na krawędź czarnego pola (6/7), każdy w linii z cyframi, tak aby pomarańczowy pierścień biegł po krawędzi; potem krzyżyk na środek. Przeciągnij w innym miejscu, aby przesunąć całość. Znalezione przestrzeliny zostaną wtedy policzone, a ty możesz jak zwykle dodawać, przesuwać lub usuwać przestrzeliny.</string>
     <string name="markera_place_done">Gotowe</string>
     <string name="markera_edit_hint">Stuknij zdjęcie, aby dodać trafienie · przeciągnij, aby przesunąć · przytrzymaj, aby usunąć</string>

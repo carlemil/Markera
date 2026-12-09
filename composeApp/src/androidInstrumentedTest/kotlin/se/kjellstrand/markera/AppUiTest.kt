@@ -343,6 +343,8 @@ class AppUiTest {
         picks: ((ImageSource) -> List<PickedImage>)? = null,
         /** The scan screen's camera permission; null grants it, as the fake camera needs none. */
         cameraPermission: (@androidx.compose.runtime.Composable () -> CameraPermissionState)? = null,
+        /** The camera's picture; [FakeTarget.linedFrame] for a target the hand placement snaps on. */
+        frameSource: FakeFrameSource = FakeFrameSource(),
         seed: (MarkeraDb) -> Unit = {},
     ): SeriesServices {
         store.auth = if (signedIn) BackendAuth(TOKEN, USER, "dev") else null
@@ -361,7 +363,7 @@ class AppUiTest {
             series = services,
             modelPath = "no-model-in-ui-tests",
             shareFile = { shared += it },
-            scanStandIns = ScanStandIns(FakeFrameSource(), picks, cameraPermission) { scanEngine },
+            scanStandIns = ScanStandIns(frameSource, picks, cameraPermission) { scanEngine },
             // Every Sign in button: the dev login, with no provider chooser or Credential Manager.
             signInStandIn = { it.signInDev("ui-test") },
         )
@@ -2583,6 +2585,53 @@ class AppUiTest {
         val sent = waitForPosts(1).single()
         assertTrue("The placed geometry is saved", sent.geometry != null)
         assertEquals(5, sent.holes.filterNot { it.deleted }.size)
+    }
+
+    /** Scans [FakeTarget.linedFrame] without digits, opens Mark manually and presses Done on the draft as it starts. */
+    private fun placeByHandOnALinedTarget() {
+        onServer = emptyList()
+        launch(
+            signedIn = true,
+            scanEngine = FakeScanEngine(readsDigits = false),
+            frameSource = FakeFrameSource(FakeTarget::linedFrame),
+        )
+        click(button("Mark"))
+        click(button("Detect"))
+        waitForText("so nothing was scored")
+        click(button("Mark manually"))
+        waitForText("Drag the four dots")
+        val done = button("Done")
+        waitForButton(done, "Done")
+        rule.waitUntil(TIMEOUT_MS) { enabled(done) }
+        click(done)
+    }
+
+    /** A hand placement a few mm off snaps onto the target's white lines, says so, and saves the target's own centre. */
+    @Test fun aHandPlacementSnapsOntoTheTargetsLines() {
+        placeByHandOnALinedTarget()
+        waitForText("Fitted to the target")
+        waitForButton(button("Save"), "Save after the snap")
+        save()
+        waitForExact("Saved")
+        val g = checkNotNull(waitForPosts(1).single().geometry) { "no geometry saved" }
+        val pxPerMm = FakeTarget.LINED_RIM / 100.0
+        val off = kotlin.math.hypot(g.centreX - FakeTarget.LINED_X, g.centreY - FakeTarget.LINED_Y) / pxPerMm
+        assertTrue("The snapped centre is %.2f mm off the target's".format(off), off < 0.3)
+    }
+
+    /** Undo on the snap's message puts the placement back exactly as the user left it, and that is what saves. */
+    @Test fun undoPutsASnappedHandPlacementBack() {
+        placeByHandOnALinedTarget()
+        waitForText("Fitted to the target")
+        click(button("Undo"))
+        waitForButton(button("Save"), "Save after Undo")
+        save()
+        waitForExact("Saved")
+        val g = checkNotNull(waitForPosts(1).single().geometry) { "no geometry saved" }
+        // The draft: a circle about the frame's middle, its centre following the four dots.
+        assertEquals(FakeTarget.CENTRE.toDouble(), g.centreX, 0.5)
+        assertEquals(FakeTarget.CENTRE.toDouble(), g.centreY, 0.5)
+        assertEquals(5, waitForPosts(1).single().holes.filterNot { it.deleted }.size)
     }
 
     /** #37: with one hole per series, Tavla's pair-based rows (pairwise, group size, mean radius) read "–", not 0 mm. */

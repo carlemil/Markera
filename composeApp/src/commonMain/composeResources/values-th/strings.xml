@@ -10,6 +10,7 @@
     <string name="markera_no_ring">ไม่พบวง 6/7 จึงไม่ได้นับคะแนน สแกนใหม่โดยให้เห็นวงดำทั้งหมดพร้อมตัวเลข</string>
     <string name="markera_rescan">สแกนใหม่</string>
     <string name="markera_manual_mark">นับคะแนนเอง</string>
+    <string name="markera_snapped">ปรับให้ตรงกับวงของเป้าแล้ว</string>
     <string name="markera_place_hint">ลากจุดทั้งสี่ไปที่ขอบวงดำ (6/7) โดยให้แต่ละจุดอยู่แนวเดียวกับตัวเลข เพื่อให้วงสีส้มตรงกับขอบ จากนั้นลากกากบาทไปที่จุดศูนย์กลาง ลากที่อื่นเพื่อย้ายทั้งหมด แล้วรอยกระสุนที่พบจะถูกนับคะแนน และคุณสามารถเพิ่ม ย้าย หรือลบรอยกระสุนได้ตามปกติ</string>
     <string name="markera_place_done">เสร็จ</string>
     <string name="markera_edit_hint">แตะรูปเพื่อเพิ่มรอยกระสุน · ลากเพื่อย้าย · กดค้างเพื่อลบ</string>

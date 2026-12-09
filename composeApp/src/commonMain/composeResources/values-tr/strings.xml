@@ -10,6 +10,7 @@
     <string name="markera_no_ring">6/7 halkası bulunamadı, bu yüzden puanlama yapılmadı. Siyah alanın tamamı ve rakamları görünecek şekilde yeniden tarayın.</string>
     <string name="markera_rescan">Yeniden tara</string>
     <string name="markera_manual_mark">Elle işaretle</string>
+    <string name="markera_snapped">Hedefin halkalarına oturtuldu</string>
     <string name="markera_place_hint">Dört noktayı, her biri rakamlarla aynı hizada olacak şekilde siyahın kenarına (6/7) sürükleyin; turuncu halka kenarı izlesin. Ardından artıyı merkeze sürükleyin. Başka bir yeri sürüklerseniz hepsi birlikte taşınır. Bulunan delikler sonra puanlanır; delikleri her zamanki gibi ekleyebilir, taşıyabilir veya kaldırabilirsiniz.</string>
     <string name="markera_place_done">Tamam</string>
     <string name="markera_edit_hint">İsabet eklemek için fotoğrafa dokunun · taşımak için sürükleyin · kaldırmak için basılı tutun</string>

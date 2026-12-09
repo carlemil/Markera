@@ -42,6 +42,34 @@ object FakeTarget {
         Canvas(bitmap).drawCircle(CENTRE, CENTRE, RIM, Paint().apply { color = android.graphics.Color.rgb(30, 30, 30); isAntiAlias = true })
     }
 
+    /** [linedFrame]'s target: its centre and 6/7 radius (image px), off the frame's middle. */
+    const val LINED_X = 762f
+    const val LINED_Y = 741f
+    const val LINED_RIM = 532f
+
+    /**
+     * A target with the white lines inside the black (12.5, 25, 50 and 75 mm, 1 mm wide), so the
+     * edge-and-lines fit has something to hold, centred at [LINED_X],[LINED_Y] with a [LINED_RIM]
+     * px black: about 3 mm and 1 % from the hand-placement draft (a 35 % circle at the frame's
+     * middle). A dark band across the top runs into the black, so its outline is no disc and the
+     * black-disc fallback leaves it: without digits it is marked by hand, and the placement snaps.
+     */
+    fun linedFrame(): Bitmap = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).also { bitmap ->
+        bitmap.eraseColor(android.graphics.Color.rgb(220, 220, 220))
+        val canvas = Canvas(bitmap)
+        val dark = Paint().apply { color = android.graphics.Color.rgb(30, 30, 30); isAntiAlias = true }
+        canvas.drawCircle(LINED_X, LINED_Y, LINED_RIM, dark)
+        canvas.drawRect(0f, 0f, SIZE.toFloat(), LINED_Y - LINED_RIM + 60f, dark)
+        val pxPerMm = LINED_RIM / 100f
+        val line = Paint().apply {
+            color = android.graphics.Color.rgb(220, 220, 220)
+            style = Paint.Style.STROKE
+            strokeWidth = pxPerMm
+            isAntiAlias = true
+        }
+        for (mm in floatArrayOf(12.5f, 25f, 50f, 75f)) canvas.drawCircle(LINED_X, LINED_Y, mm * pxPerMm, line)
+    }
+
     /**
      * The 6..9 digits on the four rows, as the OCR reads them on a real target: digit v at
      * (v - 6.5) ring widths in from the rim, the rim itself guessed 30 px off so the probes travel.
@@ -57,8 +85,8 @@ object FakeTarget {
         }
 }
 
-/** Always hands out a fresh copy of [FakeTarget.frame]; the preview is a grey square. */
-class FakeFrameSource : FrameSource {
+/** Always hands out a fresh copy of [frame] ([FakeTarget.frame]); the preview is a grey square. */
+class FakeFrameSource(private val frame: () -> Bitmap = FakeTarget::frame) : FrameSource {
     var captures = 0
         private set
     override val requiresCameraPermission = false
@@ -70,7 +98,7 @@ class FakeFrameSource : FrameSource {
 
     override suspend fun capture(): PlatformImage {
         captures++
-        return FakeTarget.frame()
+        return frame()
     }
 
     override fun onResumeLive() = Unit

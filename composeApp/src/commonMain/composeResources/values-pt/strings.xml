@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Não foi possível encontrar o anel 6/7, então nada foi pontuado. Escaneie de novo com todo o preto e seus números visíveis.</string>
     <string name="markera_rescan">Escanear de novo</string>
     <string name="markera_manual_mark">Marcar manualmente</string>
+    <string name="markera_snapped">Ajustado aos anéis do alvo</string>
     <string name="markera_place_hint">Arraste os quatro pontos até a borda do preto (6/7), cada um alinhado com os números, para que o anel laranja siga a borda; depois a cruz até o centro. Arraste em qualquer outro lugar para mover tudo. Os furos encontrados são então pontuados, e você pode adicionar, mover ou remover furos como de costume.</string>
     <string name="markera_place_done">Pronto</string>
     <string name="markera_edit_hint">Toque na foto para adicionar um impacto · arraste para mover · toque e segure para remover</string>

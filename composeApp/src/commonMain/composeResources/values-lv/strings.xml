@@ -10,6 +10,7 @@
     <string name="markera_no_ring">Neizdevās atrast 6/7 apli, tāpēc nekas netika novērtēts. Skenējiet vēlreiz tā, lai kadrā būtu viss melnais laukums ar cipariem.</string>
     <string name="markera_rescan">Skenēt vēlreiz</string>
     <string name="markera_manual_mark">Atzīmēt manuāli</string>
+    <string name="markera_snapped">Pielāgots mērķa riņķiem</string>
     <string name="markera_place_hint">Velciet četrus punktus uz melnā laukuma malas (6/7), katru vienā līnijā ar cipariem, lai oranžais aplis sekotu malai; pēc tam krustiņu uz centru. Velciet jebkur citur, lai pārvietotu visu kopā. Pēc tam atrastie caurumi tiek novērtēti, un jūs varat kā parasti pievienot, pārvietot vai noņemt caurumus.</string>
     <string name="markera_place_done">Gatavs</string>
     <string name="markera_edit_hint">Pieskarieties fotoattēlam, lai pievienotu trāpījumu · velciet, lai pārvietotu · turiet nospiestu, lai noņemtu</string>

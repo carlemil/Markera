@@ -10,6 +10,7 @@
     <string name="markera_no_ring">تعذّر العثور على الحلقة 6/7، لذا لم يُحتسب شيء. امسح مرة أخرى بحيث تظهر المنطقة السوداء كاملة مع أرقامها.</string>
     <string name="markera_rescan">امسح مرة أخرى</string>
     <string name="markera_manual_mark">تحديد يدوي</string>
+    <string name="markera_snapped">تمت مطابقته مع حلقات الهدف</string>
     <string name="markera_place_hint">اسحب النقاط الأربع إلى حافة المنطقة السوداء (6/7)، كل منها على خط الأرقام، حتى تتبع الحلقة البرتقالية الحافة؛ ثم اسحب الصليب إلى المركز. اسحب في أي مكان آخر لتحريك الكل. بعدها تُحتسب الثقوب المكتشفة، ويمكنك إضافة الثقوب أو تحريكها أو إزالتها كالمعتاد.</string>
     <string name="markera_place_done">تم</string>
     <string name="markera_edit_hint">اضغط على الصورة لإضافة إصابة · اسحب للتحريك · اضغط مطولًا للإزالة</string>

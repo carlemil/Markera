@@ -10,6 +10,7 @@
     <string name="markera_no_ring">6/7-rengasta ei löytynyt, joten mitään ei pisteytetty. Skannaa uudelleen niin, että koko musta alue numeroineen näkyy kuvassa.</string>
     <string name="markera_rescan">Skannaa uudelleen</string>
     <string name="markera_manual_mark">Merkitse käsin</string>
+    <string name="markera_snapped">Sovitettu taulun renkaisiin</string>
     <string name="markera_place_hint">Vedä neljä pistettä mustan alueen reunalle (6/7), kukin samalle linjalle numeroiden kanssa, niin että oranssi rengas seuraa reunaa; sitten risti keskelle. Vedä muualta siirtääksesi kaikkea. Löydetyt reiät pisteytetään sen jälkeen, ja voit lisätä, siirtää tai poistaa reikiä tavalliseen tapaan.</string>
     <string name="markera_place_done">Valmis</string>
     <string name="markera_edit_hint">Napauta kuvaa lisätäksesi osuman · vedä siirtääksesi · paina pitkään poistaaksesi</string>
