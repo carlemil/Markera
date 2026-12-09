@@ -73,6 +73,47 @@ class BlackDiscTest {
         assertNull(blackDiscGeometry(ByteArray(size * size) { 120 }, size, size))
     }
 
+    /**
+     * A finger's placement: the four edge points [scale] times the radius out (and the left one
+     * 2 mm further), the centre [offMm] mm right and up.
+     */
+    private fun handPlaced(offMm: Double, scale: Double = 1.03): Pair<CentreEstimate, FittedEllipse> {
+        val pts = listOf(-102.0 * scale to 0.0, 100.0 * scale to 0.0, 0.0 to -100.0 * scale, 0.0 to 100.0 * scale)
+            .map { project(it.first, it.second) }
+        val cross = assertNotNull(TargetPlane.fromCross(pts.map { it.first }.toDoubleArray(), pts.map { it.second }.toDoubleArray(), 100.0))
+        val (cx, cy) = project(offMm * 0.8, -offMm * 0.6)
+        return CentreEstimate(cx.toFloat(), cy.toFloat(), CentreMethod.MANUAL) to assertNotNull(cross.circleOutline(100.0))
+    }
+
+    @Test
+    fun aHandPlacedCentreSnapsOntoTheWhiteLines() {
+        val (centre, ring) = handPlaced(offMm = 5.0)
+        val g = assertNotNull(snapHandGeometry(photo(lines = true), size, size, centre, ring))
+        assertEquals(CentreMethod.MANUAL, g.centre.method)
+        val err = hypot(g.centre.x - truthCentre.first, g.centre.y - truthCentre.second) / pxPerMm
+        assertTrue(err < 0.2, "centre off by $err mm")
+        val truth = assertNotNull(plane.circleOutline(100.0))
+        assertTrue(abs(g.ring.semiMajor - truth.semiMajor) / pxPerMm < 1.0, "semi-major ${g.ring.semiMajor} vs ${truth.semiMajor}")
+    }
+
+    @Test
+    fun aHandPlacementTheLinesDoNotBackStands() {
+        // No white lines: nothing pins the centre, so the hand placement is kept (null).
+        val (centre, ring) = handPlaced(offMm = 3.0)
+        assertNull(snapHandGeometry(photo(lines = false), size, size, centre, ring))
+        // Too far off for the fit to come back (it refuses a move over 8 mm).
+        val (far, farRing) = handPlaced(offMm = 15.0)
+        assertNull(snapHandGeometry(photo(lines = true), size, size, far, farRing))
+    }
+
+    @Test
+    fun onlyAHandPlacementIsSnapped() {
+        val (centre, ring) = handPlaced(offMm = 3.0)
+        assertNull(snapHandGeometry(photo(lines = true), size, size, centre.copy(method = CentreMethod.LINE_INTERSECTION), ring))
+        // And the plain fit still never refines a hand placement.
+        assertNull(refineGeometry(photo(lines = true), size, size, centre, ring))
+    }
+
     @Test
     fun theOutlineIsTheBlacksEdge() {
         val e = assertNotNull(blackDiscOutline(photo(lines = true), size, size))

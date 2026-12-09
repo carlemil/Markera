@@ -329,7 +329,7 @@ fun MarkeraScreen(
                         val ring = d?.ring
                         if (d != null && ring != null && d.usable) {
                             edited = true
-                            scanController.applyManualGeometry(viewModel, snapshotVm.snapshot, d.centre, ring)
+                            scanController.applyManualGeometry(viewModel, snapshotVm.snapshot, d.centre, ring, coroutineScope)
                             placing = null
                         }
                     },

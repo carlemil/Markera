@@ -17,27 +17,14 @@ import kotlin.math.sqrt
  * The seed centre is the outline ellipse's centre, which a tilted photo shifts by a few mm; the
  * refinement moves it to the homography's centre (it converges from about 6 mm, and refuses a move
  * over 8 mm). Only the white lines pin the centre (the black's edge alone cannot), and black pasters
- * can hide them; the fit then stays near wherever it started. So the result is checked: the fit is
- * run again from [CHECK_OFFSETS_MM] starts around the centre it found, and kept only when every
- * one of them comes back within [AGREE_MM] of it.
+ * can hide them; the fit then stays near wherever it started. So the result must be stable
+ * ([stableRefinement]): restarts around the centre it found all come back to it.
  * [gray] is the photo's luma, [width] x [height], row-major.
  */
 fun blackDiscGeometry(gray: ByteArray, width: Int, height: Int): RefinedGeometry? {
     val seed = blackDiscOutline(gray, width, height) ?: return null
-    val first = refineGeometry(gray, width, height, CentreEstimate(seed.cx, seed.cy, CentreMethod.BLACK_DISC), seed)
-        ?: return null
-    val pxPerMm = first.ring.semiMajor / TARGET_BLACK_RING_RADIUS_MM.toFloat()
-    for ((dx, dy) in CHECK_OFFSETS_MM) {
-        val start = first.centre.copy(x = first.centre.x + dx * pxPerMm, y = first.centre.y + dy * pxPerMm)
-        val again = refineGeometry(gray, width, height, start, first.ring) ?: return null
-        if (hypot(again.centre.x - first.centre.x, again.centre.y - first.centre.y) > AGREE_MM * pxPerMm) return null
-    }
-    return first
+    return stableRefinement(gray, width, height, CentreEstimate(seed.cx, seed.cy, CentreMethod.BLACK_DISC), seed)
 }
-
-/** The check's starts, in target mm from the centre found, and how close their results must land. */
-private val CHECK_OFFSETS_MM = listOf(3f to 0f, -3f to 0f, 0f to 3f, 0f to -3f)
-private const val AGREE_MM = 1f
 
 /** Grid cells per image side the dark mask is sampled at. */
 private const val GRID = 512

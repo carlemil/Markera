@@ -99,9 +99,14 @@ class MarkeraViewModelImpl : ViewModel(), MarkeraViewModel {
         }
     }
 
+    override fun startManualSnap() {
+        _uiState.update { it.copy(phase = ScanPhase.GEOMETRY, error = null) }
+    }
+
     override fun onManualGeometry(centre: CentreEstimate, ring: FittedEllipse, scores: List<HitScore>) {
         _uiState.update {
-            it.copy(centre = centre, ring = ring).withHoles(it.detections, scores).copy(error = null)
+            it.copy(centre = centre, ring = ring).withHoles(it.detections, scores)
+                .copy(phase = ScanPhase.IDLE, error = null)
         }
     }
 

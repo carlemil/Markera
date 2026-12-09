@@ -102,6 +102,57 @@ fun refineGeometry(
 }
 
 /**
+ * [refineGeometry] from [centre] and [ring], kept only when it is stable: the fit is run again from
+ * [CHECK_OFFSETS_MM] starts around the centre it found, and every one must come back within
+ * [AGREE_MM] of it. Only the white lines pin the centre (the black's edge alone cannot), and black
+ * pasters can hide them; the fit then stays near wherever it started, and a restart shows it. Used
+ * where the start is not the digits' ([blackDiscGeometry], [snapHandGeometry]).
+ */
+internal fun stableRefinement(
+    gray: ByteArray,
+    width: Int,
+    height: Int,
+    centre: CentreEstimate,
+    ring: FittedEllipse,
+): RefinedGeometry? {
+    val first = refineGeometry(gray, width, height, centre, ring) ?: return null
+    val pxPerMm = first.ring.semiMajor / R67.toFloat()
+    for ((dx, dy) in CHECK_OFFSETS_MM) {
+        val start = first.centre.copy(x = first.centre.x + dx * pxPerMm, y = first.centre.y + dy * pxPerMm)
+        val again = refineGeometry(gray, width, height, start, first.ring) ?: return null
+        if (hypot(again.centre.x - first.centre.x, again.centre.y - first.centre.y) > AGREE_MM * pxPerMm) return null
+    }
+    return first
+}
+
+/** The stability check's starts, in target mm from the centre found, and how close their results must land. */
+private val CHECK_OFFSETS_MM = listOf(3f to 0f, -3f to 0f, 0f to 3f, 0f to -3f)
+private const val AGREE_MM = 1f
+
+/**
+ * A hand-placed [centre] and 6/7 [ring] ([CentreMethod.MANUAL]) snapped onto the photo: the same fit as a
+ * scan's ([refineGeometry]), kept only when stable ([stableRefinement]); null otherwise, and the hand
+ * placement stands. [refineGeometry] itself never refines hand-placed geometry, so this is the one way in.
+ * The centre stays [CentreMethod.MANUAL].
+ *
+ * A finger is a few mm off: on the 27 hand-labelled photos, placements with the centre 1-7 mm off and each
+ * edge point off by 1.5 mm (sd) all snapped, from a mean centre error of 4.2 mm to 0.20 mm (at most
+ * 0.47 mm), none further from the truth than its start; 8 mm off, most were refused (the fit's 8 mm cap).
+ */
+fun snapHandGeometry(
+    gray: ByteArray,
+    width: Int,
+    height: Int,
+    centre: CentreEstimate,
+    ring: FittedEllipse,
+): RefinedGeometry? {
+    if (centre.method != CentreMethod.MANUAL) return null
+    val snapped = stableRefinement(gray, width, height, centre.copy(method = CentreMethod.LINE_INTERSECTION), ring)
+        ?: return null
+    return snapped.copy(centre = snapped.centre.copy(method = CentreMethod.MANUAL))
+}
+
+/**
  * The 6/7 ring refitted to the black's edge alone, around the refined [centre]: [EDGE_REFITS]
  * passes, each sampling the edge through the current centre and ring (every 0.5°) and fitting a
  * plain least-squares ellipse to those points. The homography spreads its error over the white

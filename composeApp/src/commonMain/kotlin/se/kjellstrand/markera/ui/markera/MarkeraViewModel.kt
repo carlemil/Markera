@@ -51,9 +51,15 @@ interface MarkeraViewModel {
     fun removeHit(index: Int)
 
     /**
+     * The user finished placing the ring and centre by hand and they are being fitted to the
+     * photo: busy ([ScanPhase.GEOMETRY]) until [onManualGeometry], everything else kept.
+     */
+    fun startManualSnap()
+
+    /**
      * The scan found no usable ring or centre and the user placed both by hand:
      * publish them and the holes rescored against them ([scores], one per
-     * detection, in detection order).
+     * detection, in detection order). Ends a [startManualSnap].
      */
     fun onManualGeometry(centre: CentreEstimate, ring: FittedEllipse, scores: List<HitScore>)
 

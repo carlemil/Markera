@@ -33,6 +33,7 @@ import se.kjellstrand.markera.vision.postProcess
 import se.kjellstrand.markera.vision.refineGeometry
 import se.kjellstrand.markera.vision.rowDigitCounts
 import se.kjellstrand.markera.vision.scoreHits
+import se.kjellstrand.markera.vision.snapHandGeometry
 import se.kjellstrand.markera.vision.width
 
 internal const val TAG = "Markera"
@@ -208,20 +209,62 @@ class TargetScanController(private val engine: ScanEngine) {
 
     /**
      * The scan found no usable ring or centre and the user placed both by hand
-     * ([GeometryDraft]). The holes the scan did find are scored against them, and
-     * the frame then edits and saves like any scored scan. Ignored without a
-     * frozen frame or mid-scan.
+     * ([GeometryDraft]). A finger is a few mm off, so the placement is first fitted to
+     * the photo's black edge and white lines ([snapHandGeometry]), busy meanwhile
+     * ([MarkeraViewModel.startManualSnap]); when the photo does not back a stable fit
+     * the placement stands as it is. The holes the scan did find are then scored
+     * against the result, published once, and the frame edits and saves like any
+     * scored scan. Ignored without a frozen frame, mid-scan, or while a scan holds
+     * the detector.
      */
     fun applyManualGeometry(
         viewModel: MarkeraViewModel,
         snapshot: PlatformImage?,
         centre: CentreEstimate,
         ring: FittedEllipse,
+        scope: CoroutineScope,
     ) {
         val state = viewModel.uiState.value
         if (snapshot == null || state.phase != ScanPhase.IDLE || ring.semiMinor <= 0f) return
-        ErrorLog.breadcrumb("scan", "manual geometry, ${state.detections.size} holes")
-        viewModel.onManualGeometry(centre, ring, scoreHits(state.detections, centre, ring))
+        // The same guard as a scan: no scan starts (and replaces the frame) while the fit runs.
+        if (!detecting.compareAndSet(false, true)) return
+        viewModel.startManualSnap()
+        scope.launch {
+            var settled = centre to ring
+            try {
+                val started = TimeSource.Monotonic.markNow()
+                val snapped = withContext(Dispatchers.Default) {
+                    snapHandGeometry(snapshot.toGrayscale(), snapshot.width, snapshot.height, centre, ring)
+                }
+                ErrorLog.breadcrumb(
+                    "scan",
+                    "manual geometry, ${state.detections.size} holes, " +
+                        (snapped?.let { "snapped ${(it.centreMoveMm * 100).toInt() / 100.0} mm, inliers ${(it.inlierShare * 100).toInt()}%" } ?: "kept") +
+                        " ${started.elapsedNow()}",
+                )
+                if (snapped != null) settled = snapped.centre to snapped.ring
+            } catch (e: CancellationException) {
+                // The screen left mid-fit: the activity-scoped view model outlives it, so leave it
+                // as before the fit, the hand placement applied, never stuck busy.
+                publishManualGeometry(viewModel, snapshot, centre, ring)
+                throw e
+            } catch (t: Throwable) {
+                ErrorLog.report("scan", t)
+            } finally {
+                detecting.store(false)
+                if (closeRequested.load() && detecting.compareAndSet(false, true)) closeDetectors()
+            }
+            publishManualGeometry(viewModel, snapshot, settled.first, settled.second)
+        }
+    }
+
+    private fun publishManualGeometry(
+        viewModel: MarkeraViewModel,
+        snapshot: PlatformImage,
+        centre: CentreEstimate,
+        ring: FittedEllipse,
+    ) {
+        viewModel.onManualGeometry(centre, ring, scoreHits(viewModel.uiState.value.detections, centre, ring))
         // Published even with no holes yet: hand-placed ones re-publish as they come.
         onSeriesDetected?.invoke(
             viewModel.uiState.value.scores,

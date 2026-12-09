@@ -223,7 +223,13 @@ Per frozen frame, run in two phases (`ScanPhase` GEOMETRY → HOLES, driven from
    starts at once); the holes are scored against the refined geometry, which is published again
    just before them. It falls back to the digit centre and probe ring when the photo does
    not back it (under 40 % of the possible points, under 70 % within 1 mm after the fit, a
-   centre moved over 8 mm, or `plausibleGeometry` fails); never for hand-placed geometry.
+   centre moved over 8 mm, or `plausibleGeometry` fails). `refineGeometry` itself refuses
+   hand-placed geometry (`CentreMethod.MANUAL`); the one way in is `snapHandGeometry`: on Done
+   in "Mark manually", the placement is fitted the same way off the main thread ("Analyzing…",
+   under the scan guard, one publish) and kept only if stable (`stableRefinement`, the
+   black disc's check below); otherwise the placement stands as placed. Finger-like placements
+   on the 27 labels, 1-7 mm off, all snapped (4.2 → 0.20 mm), none worse. A snap cannot be
+   undone except by a rescan ("Mark manually" is offered only while a frame has no geometry).
    On the 27 hand labels (`/admin/ring-labels`) it took the mean centre error from 0.99 to
    0.20 mm and the mean worst 6/7-ring gap to 0.66 mm (0.82 without the edge refit);
    `:eval:test`'s `RingRefineLabelsTest` re-checks both against
@@ -240,7 +246,8 @@ Per frozen frame, run in two phases (`ScanPhase` GEOMETRY → HOLES, driven from
 **Invariant:** the centre starts as the digit-row intersection and only the edge-and-lines
 refinement may move it; it is never the ellipse centre (which a tilted photo shifts). The one
 exception is the black-disc fallback above, whose ellipse centre is only a start: it is never
-kept unless the refinement moves it onto the white lines and that result is stable. The README's "Approaches" section
+kept unless the refinement moves it onto the white lines and that result is stable. A hand
+placement is a start in the same way: snapped onto the lines when that is stable, else kept. The README's "Approaches" section
 records the earlier ring methods (their code was removed).
 
 `:vision` owns twelve pure Kotlin production files and eight common test suites.

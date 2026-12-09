@@ -135,9 +135,14 @@ class ManualGeometryTest {
 
         val draft = GeometryDraft.circle(500f, 500f, 200f, centreFixed = false)
         val ring = assertNotNull(draft.ring)
+        // Busy while the placement is fitted to the photo, the found holes kept meanwhile.
+        vm.startManualSnap()
+        assertEquals(ScanPhase.GEOMETRY, vm.uiState.value.phase)
+        assertEquals(2, vm.uiState.value.detections.size)
         vm.onManualGeometry(draft.centre, ring, scoreHits(vm.uiState.value.detections, draft.centre, ring))
 
         val state = vm.uiState.value
+        assertEquals(ScanPhase.IDLE, state.phase)
         assertEquals(ring, state.ring)
         assertEquals(2, state.scores.size)
         // Best first, the detections re-sorted with them: the centre hole is an inner X.
