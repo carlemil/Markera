@@ -46,6 +46,12 @@ enum class CentreMethod {
     /** Intersection of the lines fitted through the two digit rows. */
     LINE_INTERSECTION,
 
+    /**
+     * Too few digits: seeded from the black disc's outline ([blackDiscGeometry]) and kept only
+     * because the edge-and-white-lines fit ([refineGeometry]) confirmed it.
+     */
+    BLACK_DISC,
+
     /** Placed by the user, with the 6/7 ring, after the scan found no ring or centre. */
     MANUAL,
 

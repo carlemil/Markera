@@ -24,12 +24,14 @@ import se.kjellstrand.markera.vision.FittedEllipse
 import se.kjellstrand.markera.vision.HIT_SCORE_ORDER
 import se.kjellstrand.markera.vision.HitScore
 import se.kjellstrand.markera.vision.PlatformImage
+import se.kjellstrand.markera.vision.blackDiscGeometry
 import se.kjellstrand.markera.vision.centerSquare
 import se.kjellstrand.markera.vision.estimateCentre
 import se.kjellstrand.markera.vision.fit67Ring
 import se.kjellstrand.markera.vision.height
 import se.kjellstrand.markera.vision.postProcess
 import se.kjellstrand.markera.vision.refineGeometry
+import se.kjellstrand.markera.vision.rowDigitCounts
 import se.kjellstrand.markera.vision.scoreHits
 import se.kjellstrand.markera.vision.width
 
@@ -266,27 +268,45 @@ class TargetScanController(private val engine: ScanEngine) {
         val digits = engine.digits(snapshot)
         ErrorLog.breadcrumb("scan", "digit OCR: ${digits.size} digits ${ocrStarted.elapsedNow()}")
         val digitCentre = estimateCentre(digits, snapshot.width, snapshot.height)
-        val gray = if (digitCentre.method != CentreMethod.NONE) {
-            withContext(Dispatchers.Default) { snapshot.toGrayscale() }
-        } else {
-            null
-        }
-        val probeRing = gray?.let {
+        val gray = withContext(Dispatchers.Default) { snapshot.toGrayscale() }
+        val probeRing = if (digitCentre.method != CentreMethod.NONE) {
             val ringStarted = TimeSource.Monotonic.markNow()
             val fit = withContext(Dispatchers.Default) {
-                fit67Ring(it, snapshot.width, snapshot.height, digits, digitCentre)
+                fit67Ring(gray, snapshot.width, snapshot.height, digits, digitCentre)
             }
             ErrorLog.breadcrumb("scan", "ring ${if (fit != null) "found" else "none"} ${ringStarted.elapsedNow()}")
             fit
+        } else {
+            val (rowH, rowV) = rowDigitCounts(digits)
+            ErrorLog.breadcrumb("scan", "no digit centre: 6-9 digits h$rowH v$rowV")
+            null
         }
+        // Too few digits, or no ring from them: the black disc seeds both, kept only when the
+        // edge-and-white-lines fit confirms it from several starts (blackDiscGeometry).
+        val disc = if (probeRing == null) {
+            val discStarted = TimeSource.Monotonic.markNow()
+            withContext(Dispatchers.Default) {
+                blackDiscGeometry(gray, snapshot.width, snapshot.height)
+            }.also {
+                ErrorLog.breadcrumb(
+                    "scan",
+                    "black disc ${it?.let { d -> "found, inliers ${(d.inlierShare * 100).toInt()}%" } ?: "none"} ${discStarted.elapsedNow()}",
+                )
+            }
+        } else {
+            null
+        }
+        val firstCentre = disc?.centre ?: digitCentre
+        val firstRing = disc?.ring ?: probeRing
         // Publish the geometry and switch the spinner on: it now orbits
         // the detected centre, sized to the ring, while the holes run.
-        viewModel.onGeometryReady(digits, digitCentre, probeRing, snapshot.width, snapshot.height)
+        viewModel.onGeometryReady(digits, firstCentre, firstRing, snapshot.width, snapshot.height)
 
         // Meanwhile the black's edge and the white lines inside it pin the centre and ring down
         // tighter, alongside the hole model; when the photo doesn't back that, the digit centre and
-        // probe ring stay. The holes are scored against whichever geometry this settles on.
-        val refining = if (gray != null && probeRing != null) {
+        // probe ring stay. The holes are scored against whichever geometry this settles on. The
+        // black disc's geometry already is that fit.
+        val refining = if (probeRing != null) {
             // A child of this pass, so cancelling the pass cancels it too.
             CoroutineScope(currentCoroutineContext()).async(Dispatchers.Default) {
                 val refineStarted = TimeSource.Monotonic.markNow()
@@ -301,7 +321,7 @@ class TargetScanController(private val engine: ScanEngine) {
             null
         }
         suspend fun settledGeometry(): Pair<CentreEstimate, FittedEllipse?> {
-            val refined = refining?.await() ?: return digitCentre to probeRing
+            val refined = refining?.await() ?: return firstCentre to firstRing
             viewModel.onGeometryReady(digits, refined.centre, refined.ring, snapshot.width, snapshot.height)
             return refined.centre to refined.ring
         }
