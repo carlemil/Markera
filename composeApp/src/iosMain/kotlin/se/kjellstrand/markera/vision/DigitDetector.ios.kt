@@ -13,6 +13,9 @@ import kotlinx.cinterop.ptr
 import kotlinx.cinterop.value
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import platform.CoreGraphics.CGImageCreateWithImageInRect
 import platform.CoreGraphics.CGImageGetHeight
@@ -46,9 +49,11 @@ import kotlin.time.TimeSource
  *
  * On a phone, Vision drops many of the target's lone ring digits in the full
  * frame (ML Kit reads them), often leaving a row too short for [estimateCentre].
- * When the full-frame digits give no centre, a second round reads 2x2
- * overlapping tiles of the frame and of its inverted copy, which recovers most
- * of them; the merged list keeps the first box of any overlapping pair. The
+ * When the full-frame digits give no centre, 2x2 overlapping tiles of the frame
+ * are read too (in parallel), and if that still gives none, the same tiles of
+ * its inverted copy; the merged list keeps the first box of any overlapping
+ * pair. On 67 saved photos (macOS Vision) the frame alone gave a centre on 24,
+ * the plain tiles on 32 more and the inverted ones on 5 more. The
  * simulator's Vision reads far more digits than a phone's, so it hides this:
  * check changes here against macOS Vision, which behaves like the phone.
  */
@@ -71,43 +76,44 @@ actual class DigitDetector actual constructor() {
                 return@withContext full
             }
 
-            val extra = mutableListOf<DigitDetection>()
-            extra += recogniseTiles(cg)
-            invert(cg)?.let { inverted ->
-                try {
-                    extra += recogniseTiles(inverted)
-                } finally {
-                    CGImageRelease(inverted)
+            var merged = withoutOverlaps(full + recogniseTiles(cg))
+            var stage = "tiles"
+            if (estimateCentre(merged, w, h).method == CentreMethod.NONE) {
+                invert(cg)?.let { inverted ->
+                    try {
+                        merged = withoutOverlaps(merged + recogniseTiles(inverted))
+                        stage = "tiles + inverted tiles"
+                    } finally {
+                        CGImageRelease(inverted)
+                    }
                 }
             }
-            val merged = withoutOverlaps(full + extra)
             ErrorLog.breadcrumb(
                 "scan",
-                "digit OCR fallback: ${full.size} -> ${merged.size} digits ${started.elapsedNow()}",
+                "digit OCR fallback ($stage): ${full.size} -> ${merged.size} digits ${started.elapsedNow()}",
             )
             merged
         }
 
-    /** Reads [TILES]x[TILES] overlapping tiles, each [TILE_FRACTION] of a side. */
-    private fun recogniseTiles(cg: CGImageRef): List<DigitDetection> {
+    /** Reads [TILES]x[TILES] overlapping tiles, each [TILE_FRACTION] of a side, all at once. */
+    private suspend fun recogniseTiles(cg: CGImageRef): List<DigitDetection> = coroutineScope {
         val w = CGImageGetWidth(cg).toDouble()
         val h = CGImageGetHeight(cg).toDouble()
         val tw = (w * TILE_FRACTION).toInt().toDouble()
         val th = (h * TILE_FRACTION).toInt().toDouble()
-        val out = mutableListOf<DigitDetection>()
-        for (iy in 0 until TILES) {
-            for (ix in 0 until TILES) {
-                val x = (ix * (w - tw) / (TILES - 1)).toInt().toDouble()
-                val y = (iy * (h - th) / (TILES - 1)).toInt().toDouble()
-                val tile = CGImageCreateWithImageInRect(cg, CGRectMake(x, y, tw, th)) ?: continue
+        val reads = (0 until TILES * TILES).map { i ->
+            val x = (i % TILES * (w - tw) / (TILES - 1)).toInt().toDouble()
+            val y = (i / TILES * (h - th) / (TILES - 1)).toInt().toDouble()
+            async(Dispatchers.Default) {
+                val tile = CGImageCreateWithImageInRect(cg, CGRectMake(x, y, tw, th)) ?: return@async emptyList()
                 try {
-                    out += recognise(tile, x, y)
+                    recognise(tile, x, y)
                 } finally {
                     CGImageRelease(tile)
                 }
             }
         }
-        return out
+        reads.awaitAll().flatten()
     }
 
     /** [cg] with its colours inverted (a +1 reference the caller releases), or null. */
