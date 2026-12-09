@@ -1,9 +1,7 @@
-New in 1.17.0:
-• The center and the 6/7 ring now fit the target's white lines, for more precise scores.
-• Back on an unsaved scan asks before dropping it.
-• A failed save keeps the photo and results, so you can save again.
-• A scan survives a dark mode or language switch.
-• History keeps its place when you go back from a series.
-• More accurate scores for holes on angled photos.
-• Sync no longer stalls on one stuck series.
-• Many fixes to sign-in, storage and import.
+New in 1.18.0:
+• Finds the target's center more often, also when few ring numbers can be read.
+• A ring and center you place by hand snap onto the target's lines, with Undo.
+• Hole detection is now set in Settings, and the scan screen tells you when it is off.
+• Export is in the menu on every screen.
+• The series timeline now sits among the Statistics filters.
+• Faster after you press Detect.

@@ -1,9 +1,7 @@
-Nytt i 1.17.0:
-• Mitten och 6/7-ringen passas nu mot tavlans vita linjer, för exaktare poäng.
-• Bakåt på en osparad skanning frågar innan den släpps.
-• Misslyckas sparandet finns bilden och resultatet kvar, så du kan spara igen.
-• En skanning klarar byte av mörkt läge eller språk.
-• Historik behåller sin plats när du går tillbaka från en serie.
-• Säkrare poäng för hål på snett tagna bilder.
-• Synkningen fastnar inte längre på en enda serie.
-• Många rättelser i inloggning, lagring och import.
+Nytt i 1.18.0:
+• Hittar tavlans mitt oftare, även när få ringsiffror går att läsa.
+• En ring och mitt du placerar för hand fästs mot tavlans linjer, med Ångra.
+• Håldetektering ställs nu in i Inställningar, och skanningen säger till när den är av.
+• Exportera finns i menyn på alla skärmar.
+• Seriernas tidslinje ligger nu bland filtren i Statistik.
+• Snabbare efter att du tryckt på Detektera.
