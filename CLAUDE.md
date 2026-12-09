@@ -194,7 +194,16 @@ Per frozen frame, run in two phases (`ScanPhase` GEOMETRY → HOLES, driven from
    `Detection` boxes.
 2. **Centre** — `DigitDetector` (ML Kit OCR on Android, Vision `VNRecognizeTextRequest`
    on iOS) reads ring digits; `estimateCentre`
-   intersects the lines fit through the 6–9 digit rows.
+   intersects the lines fit through the 6–9 digit rows. A phone's Vision drops many lone
+   digits, so when the full frame gives no centre the iOS reader also reads 2x2 tiles, then
+   2x2 tiles of the inverted frame (in parallel per stage). The simulator's Vision reads far
+   more digits than a phone's: judge OCR changes with macOS Vision (`eval/ios-ocr/README.md`,
+   `eval.ScanGeometryReplayTest` replays saved photos with recorded digits).
+   **Black-disc fallback** (`BlackDisc.kt`): when the digits give no centre or no probe ring,
+   the largest round, mostly dark blob's outline seeds centre and ring, and `refineGeometry`
+   must accept it, then come back within 1 mm from four starts 3 mm around its result
+   (`CentreMethod.BLACK_DISC`); otherwise no centre, as before. On 67 saved photos it took
+   bare-Vision centres from 24 to 60 with none wrong.
 3. **6/7 ring** — `fit67Ring` (`RingProbe.kt`): four 50 px probe disks start on the
    digit-predicted boundary along the two digit rows and step until their dark share
    matches a disk centred on the rim; an ellipse goes exactly through them. No
@@ -229,10 +238,12 @@ Per frozen frame, run in two phases (`ScanPhase` GEOMETRY → HOLES, driven from
    the inverse (`holeBoxSizePx`). Results pre-fill the editable pickers.
 
 **Invariant:** the centre starts as the digit-row intersection and only the edge-and-lines
-refinement may move it; it is never the ellipse centre (which a tilted photo shifts). The README's "Approaches" section
+refinement may move it; it is never the ellipse centre (which a tilted photo shifts). The one
+exception is the black-disc fallback above, whose ellipse centre is only a start: it is never
+kept unless the refinement moves it onto the white lines and that result is stable. The README's "Approaches" section
 records the earlier ring methods (their code was removed).
 
-`:vision` owns eleven pure Kotlin production files and seven common test suites.
+`:vision` owns twelve pure Kotlin production files and eight common test suites.
 Run `:vision:jvmTest` for fast iteration, `:vision:testDebugUnitTest` for Android
 coverage and `:vision:iosSimulatorArm64Test` on the Mac. The app exports its
 vision dependency in the static framework so Swift-facing types remain available.
