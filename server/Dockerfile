@@ -1,7 +1,7 @@
 # Base images are pinned by digest (multi-arch index; Dependabot can bump them).
 # Built with the project's own Gradle wrapper, so the image uses the same Gradle
 # as a local ./gradlew (gradle/wrapper/gradle-wrapper.properties).
-FROM eclipse-temurin:17-jdk@sha256:7a0b2bc7e1372bb05ee361fb79e8a9e822df47343b8716253b3bbaa75060653e AS build
+FROM eclipse-temurin:25-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS build
 WORKDIR /src
 COPY gradlew settings.gradle.kts build.gradle.kts ./
 COPY gradle ./gradle
@@ -9,7 +9,7 @@ COPY src ./src
 # gradlew is mode 644 in git.
 RUN chmod +x gradlew && ./gradlew installDist --no-daemon
 
-FROM eclipse-temurin:17-jre@sha256:541b08fc7f494edf14e436ff6bfb55767e4a115c87bfc547b8c5de957b58737f
+FROM eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
 # A fixed non-root user (1000 is taken by the image's "ubuntu" user). /data is
 # created owned by it, so a fresh named volume mounted there inherits that owner.
 # A volume first written by the old root container must be chowned once, see
